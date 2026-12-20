@@ -41,9 +41,28 @@ li.done{opacity:.75}li.done .n{background:var(--green);color:#fff}li.done a{back
 .back.on{display:block}li.next{outline:3px solid var(--gold);outline-offset:3px;animation:pulse 1.2s ease-in-out 3}
 @keyframes pulse{50%{transform:scale(1.02)}}
 .tip{font-size:.85rem;color:#DCD0B6;margin:-8px 0 16px}
-</style></head><body><main>
+.pol{margin:26px 0 8px}.pol h2{font-size:1.05rem;margin:0 0 12px;color:#F7EFE0}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics figure{margin:0;background:#FBF6EC;padding:7px 7px 26px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative}
+.pics figure:nth-child(1){transform:rotate(-2.5deg)}.pics figure:nth-child(2){transform:rotate(2deg)}
+.pics figure.wide{grid-column:1/-1;transform:rotate(-.6deg);margin-top:6px}
+.pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.pics figure.wide img{aspect-ratio:2/1}
+.pics figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;color:#3a2f22;font:600 .78rem/1 'Caveat',cursive,system-ui}
+@media (prefers-reduced-motion:reduce){.pics figure{transform:none!important}}
+.me{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.me span{font-weight:700;color:#F7EFE0}.me small{display:block;font-weight:500;color:#DCD0B6;font-size:.85rem}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(217,178,111,.16);border:1px solid rgba(217,178,111,.5);color:#F0D9A8;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;margin:0 0 12px}
+li .shot{grid-column:1/-1;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;margin:2px 0 12px;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.crew{display:block;width:100%;border-radius:12px;margin:12px 0 6px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.thanks .crewcap{display:block;font-weight:700;color:#F0D9A8;margin-bottom:10px}
+#snow,#cf{position:fixed;inset:0;pointer-events:none;z-index:1}#cf{z-index:30}main{position:relative;z-index:2}
+</style></head><body><canvas id="snow" aria-hidden="true"></canvas><canvas id="cf" aria-hidden="true"></canvas><main>
 <p class="kick">🎄 Merry Shipmas · People's Choice</p>
+<div class="me"><img src="img/me.jpg" alt="Phani" width="64" height="64"><span>Hi, I'm Phani 👋<small>Software engineer, Bengaluru</small></span></div>
 <h1>3 taps to help <em>Phani</em> win</h1>
+<p class="badge">🏆 Runner-up + Best of the Day at Stranger Builds</p>
 <p class="sub">I built three apps for the Merry Shipmas hackathon. Open each one, tap <b>Vote</b>, come back here for the next. About two minutes in all.</p>
 <div class="live"><span class="pill" id="voted" hidden></span><span class="pill" id="left"></span></div>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div><p class="count" id="count">0 of 3 voted</p>
@@ -51,18 +70,26 @@ li.done{opacity:.75}li.done .n{background:var(--green);color:#fff}li.done a{back
 <div class="back" id="back" role="status"></div>
 <ol>
  <li data-k="safelink"><span class="n">🛡️</span><b>SafeLink</b><p>Checks if a link or SMS is a scam, without you opening it.</p>
+  <img class="shot" src="img/app-safelink.jpg" alt="SafeLink home page" loading="lazy">
   <a href="https://app.merryshipmas.com/try/safelink" target="_blank" rel="noopener">1 · Open SafeLink and vote</a></li>
  <li data-k="citypulse"><span class="n">🏙️</span><b>CityPulse</b><p>Turns a pothole or garbage photo into a ready-to-file civic complaint.</p>
+  <img class="shot" src="img/app-citypulse.jpg" alt="CityPulse report page" loading="lazy">
   <a href="https://app.merryshipmas.com/try/citypulse-8e4ce2" target="_blank" rel="noopener">2 · Open CityPulse and vote</a></li>
  <li data-k="santa"><span class="n">🎅</span><b>Santa Line</b><p>Runs your whole Secret Santa by text, no app needed.</p>
+  <img class="shot" src="img/app-santa.jpg" alt="Santa Line home page" loading="lazy">
   <a href="https://app.merryshipmas.com/try/santa-line-dd7914" target="_blank" rel="noopener">3 · Open Santa Line and vote</a></li>
 </ol>
 <div class="thanks" id="thanks"><b>Thank you! 🙏</b>That's all three.
+<img class="crew" src="img/group.jpg" alt="Merry Shipmas builders in Santa hats" loading="lazy"><span class="crewcap">You're part of the crew now 🎅</span>
 <form class="namebox" id="nf"><label for="nm">Want Phani to know you voted? (optional)</label>
 <div class="row"><input type="text" id="nm" maxlength="24" placeholder="Your name" autocomplete="given-name"><button>Send</button></div>
 <label class="chk"><input type="checkbox" id="sh" checked> Show my first name on the thank-you wall</label></form>
 <p class="sent" id="sent" hidden>Thanks! Phani will see it. 🎄</p>
 Know someone else who'd vote?<br><a id="share" href="#">Share this page on WhatsApp</a></div>
+<section class="pol" aria-labelledby="polh"><h2 id="polh">📸 Demo day at AI House, Bengaluru</h2><div class="pics">
+ <figure><img src="img/talk1.jpg" alt="Phani presenting CityPulse on the big screen" loading="lazy"><figcaption>Showing CityPulse live</figcaption></figure>
+ <figure><img src="img/talk2.jpg" alt="Phani talking with a mic during his demo" loading="lazy"><figcaption>Pitch time 🎤</figcaption></figure>
+</div></section>
 <p class="how"><b>First vote only:</b> the site asks for your email and sends you a short code. Enter it and your vote counts. The other two should then be just a tap.<br>Every voter gets 3 votes, enough for all three.</p>
 <p class="wall" id="wall" hidden></p>
 </main><script>
@@ -78,7 +105,7 @@ const items=[...document.querySelectorAll('li')];let sentDone=false;try{sentDone
 function paint(){let n=0;items.forEach(li=>{const d=!!done[li.dataset.k];li.classList.toggle('done',d);if(d){n++;li.querySelector('a').textContent='✓ Voted · open again';}});
  document.getElementById('bar').style.width=(n/3*100)+'%';document.getElementById('count').textContent=n+' of 3 voted';
  document.getElementById('thanks').classList.toggle('on',n===3);
- if(n===3&&!sentDone){sentDone=true;send({kind:'done'});try{localStorage.setItem('phani-done','1')}catch(e){}}}
+ if(n===3&&!sentDone){sentDone=true;window.burst&&burst();send({kind:'done'});try{localStorage.setItem('phani-done','1')}catch(e){}}}
 items.forEach(li=>li.querySelector('a').addEventListener('click',()=>{const k=li.dataset.k;if(!done[k])send({kind:'open',project:k==='santa'?'santa':k});
  done[k]=1;try{localStorage.setItem('phani-votes',JSON.stringify(done))}catch(e){}setTimeout(paint,600);}));
 document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();if(!nm)return;
@@ -104,4 +131,15 @@ function welcome(){if(!away)return;away=false;paint();const next=items.find(li=>
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(welcome,300)});
 addEventListener('focus',()=>setTimeout(welcome,300));addEventListener('pageshow',e=>{if(e.persisted)welcome()});
 send({kind:'view'});paint();})();
-</script></body></html>
+</script><script>
+(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(c){c.width=innerWidth;c.height=innerHeight}var sn=document.getElementById('snow'),cf=document.getElementById('cf');
+[sn,cf].forEach(fit);addEventListener('resize',function(){[sn,cf].forEach(fit)});
+if(!rm){var g=sn.getContext('2d'),F=[];for(var i=0;i<40;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.2,v:.3+Math.random()*.7,d:Math.random()*6});
+(function loop(){g.clearRect(0,0,sn.width,sn.height);g.fillStyle='rgba(255,255,255,.7)';F.forEach(function(f){f.y+=f.v;f.x+=Math.sin((f.y+f.d*40)/40)*.3;if(f.y>sn.height){f.y=-5;f.x=Math.random()*sn.width}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});requestAnimationFrame(loop)})()}
+window.burst=function(){if(rm)return;var c=cf.getContext('2d'),P=[],C=['#D9B26F','#C8102E','#F7EFE0','#2F8F5B','#F0D9A8'];
+for(var i=0;i<160;i++)P.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,w:5+Math.random()*6,c:C[i%5],a:Math.random()*6,t:0});
+(function f(){c.clearRect(0,0,cf.width,cf.height);var alive=0;P.forEach(function(p){p.t++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;if(p.y<cf.height+20){alive++;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);c.restore()}});if(alive)requestAnimationFrame(f);else c.clearRect(0,0,cf.width,cf.height)})()};
+})();
+</script>
+</body></html>
