@@ -27,10 +27,21 @@ li.done{opacity:.75}li.done .n{background:var(--green);color:#fff}li.done a{back
 .thanks{display:none;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(217,178,111,.4);border-radius:16px;padding:16px;text-align:center}
 .thanks.on{display:block}.thanks b{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.6rem;display:block}
 .thanks a{display:inline-block;margin-top:10px;color:#13281F;background:var(--gold);font-weight:800;text-decoration:none;border-radius:999px;padding:10px 16px}
+.live{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(217,178,111,.35);border-radius:999px;padding:7px 12px;font-size:.86rem;color:#F0D9A8}
+.pill b{color:#fff}.pill[hidden]{display:none}
+.namebox{margin:14px auto 4px;max-width:360px;text-align:left}
+.namebox label{display:block;font-size:.9rem;color:#DCD0B6;margin-bottom:6px}
+.namebox .row{display:flex;gap:8px}.namebox input[type=text]{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:0}
+.namebox button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 14px;background:var(--red);color:#fff;cursor:pointer}
+.namebox .chk{display:flex;gap:6px;align-items:center;font-size:.82rem;color:#DCD0B6;margin-top:6px}
+.sent{color:#F0D9A8;font-weight:600}
+.wall{margin-top:22px;font-size:.9rem;color:#DCD0B6;line-height:1.6}.wall b{color:#F0D9A8}.wall[hidden]{display:none}
 </style></head><body><main>
 <p class="kick">🎄 Merry Shipmas · People's Choice</p>
 <h1>3 taps to help <em>Phani</em> win</h1>
 <p class="sub">I built three apps for the Merry Shipmas hackathon. Open each one, tap <b>Vote</b>, come back here for the next. About two minutes in all.</p>
+<div class="live"><span class="pill" id="voted" hidden></span><span class="pill" id="left"></span></div>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div><p class="count" id="count">0 of 3 voted</p>
 <ol>
  <li data-k="safelink"><span class="n">🛡️</span><b>SafeLink</b><p>Checks if a link or SMS is a scam, without you opening it.</p>
@@ -40,17 +51,41 @@ li.done{opacity:.75}li.done .n{background:var(--green);color:#fff}li.done a{back
  <li data-k="santa"><span class="n">🎅</span><b>Santa Line</b><p>Runs your whole Secret Santa by text, no app needed.</p>
   <a href="https://app.merryshipmas.com/try/santa-line-dd7914" target="_blank" rel="noopener">3 · Open Santa Line and vote</a></li>
 </ol>
-<div class="thanks" id="thanks"><b>Thank you! 🙏</b>That's all three. Know someone else who'd vote?<br>
-<a id="share" href="#">Share this page on WhatsApp</a></div>
+<div class="thanks" id="thanks"><b>Thank you! 🙏</b>That's all three.
+<form class="namebox" id="nf"><label for="nm">Want Phani to know you voted? (optional)</label>
+<div class="row"><input type="text" id="nm" maxlength="24" placeholder="Your name" autocomplete="given-name"><button>Send</button></div>
+<label class="chk"><input type="checkbox" id="sh" checked> Show my first name on the thank-you wall</label></form>
+<p class="sent" id="sent" hidden>Thanks! Phani will see it. 🎄</p>
+Know someone else who'd vote?<br><a id="share" href="#">Share this page on WhatsApp</a></div>
 <p class="how"><b>First vote only:</b> the site asks for your email and sends you a short code. Enter it and your vote counts. The other two should then be just a tap.<br>Every voter gets 3 votes, enough for all three.</p>
+<p class="wall" id="wall" hidden></p>
 </main><script>
 (function(){
+const API='https://safelink-bar6.onrender.com';
+const src=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
+let vid='';try{vid=localStorage.getItem('phani-vid')||'';if(!vid){vid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('phani-vid',vid)}}catch(e){vid='anon'+Math.random().toString(16).slice(2,14)}
+function send(ev){const body=JSON.stringify(Object.assign({v:vid,src},ev));
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(API+'/api/vp/event',new Blob([body],{type:'text/plain'})))return}catch(e){}
+  fetch(API+'/api/vp/event',{method:'POST',body,keepalive:true}).catch(()=>{})}
 let done={};try{done=JSON.parse(localStorage.getItem('phani-votes')||'{}')}catch(e){}
-const items=[...document.querySelectorAll('li')];
+const items=[...document.querySelectorAll('li')];let sentDone=false;try{sentDone=!!localStorage.getItem('phani-done')}catch(e){}
 function paint(){let n=0;items.forEach(li=>{const d=!!done[li.dataset.k];li.classList.toggle('done',d);if(d){n++;li.querySelector('a').textContent='✓ Voted · open again';}});
  document.getElementById('bar').style.width=(n/3*100)+'%';document.getElementById('count').textContent=n+' of 3 voted';
- document.getElementById('thanks').classList.toggle('on',n===3);}
-items.forEach(li=>li.querySelector('a').addEventListener('click',()=>{done[li.dataset.k]=1;try{localStorage.setItem('phani-votes',JSON.stringify(done))}catch(e){}setTimeout(paint,600);}));
-document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Help Phani win Merry Shipmas 🎄 3 taps: '+location.href);
-paint();})();
+ document.getElementById('thanks').classList.toggle('on',n===3);
+ if(n===3&&!sentDone){sentDone=true;send({kind:'done'});try{localStorage.setItem('phani-done','1')}catch(e){}}}
+items.forEach(li=>li.querySelector('a').addEventListener('click',()=>{const k=li.dataset.k;if(!done[k])send({kind:'open',project:k==='santa'?'santa':k});
+ done[k]=1;try{localStorage.setItem('phani-votes',JSON.stringify(done))}catch(e){}setTimeout(paint,600);}));
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();if(!nm)return;
+ send({kind:'name',name:nm,show:document.getElementById('sh').checked});e.target.hidden=true;document.getElementById('sent').hidden=false;try{localStorage.setItem('phani-named','1')}catch(e){}});
+try{if(localStorage.getItem('phani-named')){document.getElementById('nf').hidden=true;document.getElementById('sent').hidden=false}}catch(e){}
+document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Help Phani win Merry Shipmas 🎄 3 taps: '+location.origin+location.pathname);
+// countdown: voting closes 24 Dec 2026, 05:29 IST
+const end=Date.parse('2026-12-24T05:29:00+05:30');
+function tick(){const ms=end-Date.now(),el=document.getElementById('left');if(ms<=0){el.textContent='Voting has closed. Thank you!';return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML='⏳ Voting closes in <b>'+(d?d+'d ':'')+h+'h '+m+'m</b>'}
+tick();setInterval(tick,30000);
+fetch(API+'/api/vp/public').then(r=>r.json()).then(j=>{
+ if(j.voted>=3){const el=document.getElementById('voted');el.innerHTML='🎉 <b>'+j.voted+'</b> friends have voted for Phani';el.hidden=false}
+ if(j.wall&&j.wall.length){const w=document.getElementById('wall');w.innerHTML='💛 Thank you, <b>'+j.wall.map(x=>x.replace(/[<>&]/g,'')).join('</b>, <b>')+'</b>';w.hidden=false}}).catch(()=>{});
+send({kind:'view'});paint();})();
 </script></body></html>
