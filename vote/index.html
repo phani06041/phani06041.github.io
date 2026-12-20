@@ -51,16 +51,19 @@ li.done{opacity:.75}li.done .n{background:var(--green);color:#fff}li.done a{back
 .pics figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;color:#3a2f22;font:600 .78rem/1 'Caveat',cursive,system-ui}
 @media (prefers-reduced-motion:reduce){.pics figure{transform:none!important}}
 .me{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
-.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.me span{font-weight:700;color:#F7EFE0}.me small{display:block;font-weight:500;color:#DCD0B6;font-size:.85rem}
+.me img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.me span{font-weight:700;color:#F7EFE0;font-size:1.2rem}.me small{display:block;font-weight:500;color:#DCD0B6;font-size:.85rem}
 .badge{display:inline-flex;gap:6px;align-items:center;background:rgba(217,178,111,.16);border:1px solid rgba(217,178,111,.5);color:#F0D9A8;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;margin:0 0 12px}
 li .shot{grid-column:1/-1;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;margin:2px 0 12px;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .crew{display:block;width:100%;border-radius:12px;margin:12px 0 6px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .thanks .crewcap{display:block;font-weight:700;color:#F0D9A8;margin-bottom:10px}
+ @media (min-width:960px){main{max-width:1080px}main>h1,main>.sub,main>.tip,main>.how,main>.bar,main>.count,main>.live{max-width:620px}
+ ol{grid-template-columns:repeat(3,1fr);align-items:stretch}li{align-content:start}li a{align-self:end}
+ .thanks{max-width:620px;margin-left:auto;margin-right:auto}.pics{grid-template-columns:1fr 1fr;max-width:620px}}
 #snow,#cf{position:fixed;inset:0;pointer-events:none;z-index:1}#cf{z-index:30}main{position:relative;z-index:2}
 </style></head><body><canvas id="snow" aria-hidden="true"></canvas><canvas id="cf" aria-hidden="true"></canvas><main>
 <p class="kick">🎄 Merry Shipmas · People's Choice</p>
-<div class="me"><img src="img/me.jpg" alt="Phani" width="64" height="64"><span>Hi, I'm Phani 👋<small>Software engineer, Bengaluru</small></span></div>
+<div class="me"><img src="img/me.jpg" alt="Phani" width="104" height="104"><span>Hi, I'm Phani 👋<small>Software engineer, Bengaluru</small></span></div>
 <h1>3 taps to help <em>Phani</em> win</h1>
 <p class="badge">🏆 Runner-up + Best of the Day at Stranger Builds</p>
 <p class="sub">I built three apps for the Merry Shipmas hackathon. Open each one, tap <b>Vote</b>, come back here for the next. About two minutes in all.</p>
