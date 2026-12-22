@@ -1,562 +1,1226 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="pro">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Phanindra Maddipatla · Software Engineer</title>
-<meta name="description" content="Phanindra Maddipatla — software engineer in Bengaluru building LLM pipelines, AI agents and data systems." />
+<title>Phanindra Maddipatla, AI software engineer in Bengaluru</title>
+<meta name="description" content="Phanindra Maddipatla builds document AI, LLM pipelines and agents. Software engineer at Sagility, Bengaluru. Two prizes at Stranger Builds 2026." />
+<link rel="canonical" href="https://phani06041.github.io/" />
+<meta name="theme-color" content="#F3F5F8" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://phani06041.github.io/" />
+<meta property="og:title" content="Phanindra Maddipatla, AI software engineer" />
+<meta property="og:description" content="I build AI that reads messy documents and hands back clean data." />
+<meta property="og:image" content="https://phani06041.github.io/img/share.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3A8F'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-weight='800' font-size='20' text-anchor='middle' fill='%23FFFFFF'%3Ep%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&family=Baloo+Tammudu+2:wght@800&family=Baloo+Tamma+2:wght@800&family=Baloo+2:wght@800&display=swap" rel="stylesheet" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Phanindra Maddipatla","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Sagility"},"alumniOf":"PES University","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"url":"https://phani06041.github.io/","sameAs":["https://github.com/phani06041","https://www.linkedin.com/in/mphani/"]}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("phani-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
   :root {
-    --ink: #17143F;        /* page */
-    --ink-2: #211D55;      /* raised surfaces */
-    --line: #3A3580;
-    --paper: #EDEBFF;      /* main text */
-    --dim: #A9A4DB;        /* secondary text */
-    --hi: #FFE45C;         /* highlighter */
-    --mint: #7EE0B5;       /* high confidence */
-    --coral: #FF7A93;      /* low confidence */
+    --ink: #17143F; --ink-2: #1E1A4E; --ink-3: #322C74; --line: rgba(237,235,255,.2); --edge: rgba(237,235,255,.38);
+    --paper: #F2F0FF; --dim: #CDC9F0; --hi: #FFE45C; --on-hi: #17143F; --accent: #FFE45C;
+    --mint: #7EE0B5; --coral: #FF7A93; --key: #B9B3FF; --col: #4B45A0; --col-2: #7D76DA;
+    --doc: #EDEBFF; --bubble: #FFFFFF;
+    --dots-a: #EDEBFF,#EDEBFF,#EDEBFF,#FFE45C,#7EE0B5,#B9B3FF; --dots-b: #A79FFF,#A79FFF,#A79FFF,#A79FFF,#A79FFF,#EDEBFF;
     --display: "Bricolage Grotesque", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  /* Professional: navy, light grey and white, taken from my photo */
+  [data-theme="pro"] {
+    --ink: #F3F5F8; --ink-2: #FFFFFF; --ink-3: #E4E9F1; --line: rgba(20,28,56,.15); --edge: rgba(20,28,56,.34);
+    --paper: #141C38; --dim: #4A5473; --hi: #1D3A8F; --on-hi: #FFFFFF; --accent: #1D3A8F;
+    --mint: #17704D; --coral: #B3283F; --key: #3D5088; --col: #C3CDE2; --col-2: #93A4C9;
+    --doc: #FFFFFF; --bubble: #E9EEF7; --mark: #FFE59A; --mark-low: #F8CBD2;
+    --dots-a: #141C38; --dots-b: #1D3A8F;
+    color-scheme: light;
+  }
+  html[data-theme="pro"] #dust, [data-theme="pro"] .langs, [data-theme="pro"] .pic .beam, [data-theme="pro"] .pic .box { display: none; }
+  .particles[data-theme="pro"] h1 { color: var(--paper); }
+  .particles[data-theme="pro"] h1 .surname, [data-theme="pro"] h1 .surname { color: var(--accent); }
+  [data-theme="pro"] :is(.card, .lead, .flow, .parser) { border: 1px solid var(--line); }
+  [data-theme="pro"] .doc, [data-theme="pro"] .tabs button[aria-selected="true"] { color: #1B2440; }
+  [data-theme="pro"] .btn.primary:hover { background: #12276A; border-color: #12276A; }
+  [data-theme="pro"] .pic { cursor: default; }
+  [data-theme="pro"] .out { background: #EEF2F8; }
+  [data-theme="pro"] .tabs button[aria-selected="false"] { background: #DCE3EF; }
+  [data-theme="paper"] {
+    --ink: #E9E6FF; --ink-2: #F8F7FF; --ink-3: #DDD8FA; --line: #C6BFF0; --edge: #8F86D6;
+    --paper: #1D1850; --dim: #57518F; --accent: #3A2EC2;
+    --mint: #0B7350; --coral: #C01F48; --key: #5247C9; --col: #B9B1F0; --col-2: #8F86D6;
+    --doc: #FFFFFF; --bubble: #ECE9FF;
+    --dots-a: #1D1850,#1D1850,#1D1850,#3A2EC2,#F2B705,#0B9C6B; --dots-b: #5247C9,#5247C9,#5247C9,#7D76DA,#1D1850;
+    color-scheme: light;
+  }
+  [data-theme="monsoon"] {
+    --ink: #10262B; --ink-2: #152F34; --ink-3: #255057; --line: rgba(230,243,241,.2); --edge: rgba(230,243,241,.38);
+    --paper: #EEF8F6; --dim: #BDD8D8; --hi: #FFD23F; --on-hi: #10262B; --accent: #FFD23F;
+    --mint: #86E3B4; --coral: #FF9180; --key: #93D6D8; --col: #2F6B74; --col-2: #4E9AA5;
+    --doc: #E6F3F1; --bubble: #FFFFFF;
+    --dots-a: #E6F3F1,#E6F3F1,#E6F3F1,#FFD23F,#86E3B4,#93D6D8; --dots-b: #62B4BD,#62B4BD,#62B4BD,#93D6D8,#E6F3F1;
+  }
+  [data-theme="sankranti"] {
+    --ink: #0A3F75; --ink-2: #0E4D8C; --ink-3: #175FA6; --line: rgba(243,249,255,.24); --edge: rgba(243,249,255,.42);
+    --paper: #F6FBFF; --dim: #D3E8FB; --hi: #FFC145; --on-hi: #0A2F58; --accent: #FFD07A;
+    --mint: #A0F0C6; --coral: #FFB0A0; --key: #C3E1FF; --col: #2F7FC4; --col-2: #64ABE6;
+    --doc: #F3F9FF; --bubble: #FFFFFF;
+    --dots-a: #F3F9FF,#F3F9FF,#FFC145,#FF7F6B,#8BE8B6,#F3F9FF; --dots-b: #FFC145,#FFC145,#FFC145,#FFD98C,#F3F9FF;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--ink); color: var(--paper);
-    font-family: var(--display); font-size: 18px; line-height: 1.55;
-    font-variation-settings: "opsz" 18;
-    -webkit-font-smoothing: antialiased;
-  }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--display); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--hi); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--hi); color: var(--on-hi); padding: 10px 16px; z-index: 20; }
+  .skip:focus { left: 12px; top: 12px; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h2 { font-size: clamp(38px, 5vw, 62px); line-height: 1; letter-spacing: -0.025em; font-weight: 700; font-variation-settings: "wdth" 85; }
+  h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+  .mark-link { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 100% / 100% 3px; text-decoration: none; padding: 0 2px; font-weight: 600; transition: background-size .2s, color .2s; }
+  .mark-link:hover, .proof a.mark-link:hover { background-size: 100% 100%; color: var(--on-hi); }
 
   /* nav */
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
-  nav .mark { font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
-  nav .mark span { background: var(--hi); color: var(--ink); padding: 0 6px; border-radius: 3px; margin-left: 2px; }
+  .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ink) 74%, transparent); backdrop-filter: blur(10px); }
+  nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+  .mark { font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
+  .mark span { background: var(--hi); color: var(--on-hi); padding: 0 6px; border-radius: 3px; margin-left: 2px; }
   nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; font-size: 16px; }
-  nav ul a { text-decoration: none; color: var(--dim); }
-  nav ul a:hover { color: var(--paper); }
+  nav ul a { text-decoration: none; color: var(--dim); padding: 8px 0; }
+  nav ul a:hover, nav ul a.here { color: var(--paper); }
+  nav ul a.here { box-shadow: 0 3px 0 -1px var(--hi); }
 
   /* hero */
-  .hero { padding: 40px 0 90px; }
-  h1 {
-    font-size: clamp(54px, 10.5vw, 148px); line-height: 0.88; margin: 0;
-    font-weight: 800; letter-spacing: -0.01em;
-    font-variation-settings: "opsz" 96, "wdth" 88;
-  }
-  h1 .surname { display: block; color: transparent; -webkit-text-stroke: 2px var(--paper); letter-spacing: 0.005em; }
-  .name-stage { position: relative; display: inline-block; }
-  #dust { position: absolute; left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px); display: none; touch-action: pan-y; }
+  .hero { padding-top: 34px; padding-bottom: 72px; }
+  .top { display: grid; grid-template-columns: 1fr 292px; gap: 44px; align-items: end; }
+  h1 { font-size: clamp(50px, 11.6vw, 150px); line-height: 0.88; font-weight: 800; letter-spacing: -0.01em; font-variation-settings: "wdth" 88; }
+  h1 .surname { display: block; color: var(--key); }
+  .name-stage { position: relative; display: inline-block; z-index: 1; }
+  #dust { position: absolute; left: -60px; top: -60px; max-width: none; display: none; touch-action: pan-y; }
   .particles #dust { display: block; }
-  .particles h1, .particles h1 .surname { color: transparent; -webkit-text-stroke: 0 transparent; }
-  .hint { display: none; margin: 14px 0 0; font-size: 14px; color: var(--dim); }
-  .particles .hint { display: block; }
-  .lede { max-width: 34ch; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; margin: 28px 0 0; color: var(--paper); font-weight: 400; }
-  .lede em { font-style: normal; color: var(--dim); }
+  .particles h1, .particles h1 .surname { color: transparent; }
+  .lede { max-width: 30ch; font-size: clamp(23px, 2.7vw, 33px); line-height: 1.24; margin-top: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .proof { max-width: 60ch; margin-top: 16px; color: var(--dim); }
+  .proof a { color: var(--paper); }
+  .pic, .cta { position: relative; z-index: 2; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; padding: 11px 22px; border-radius: 99px; border: 1px solid var(--edge); color: var(--paper); }
+  .btn:hover { border-color: var(--paper); }
+  .btn.primary { background: var(--hi); color: var(--on-hi); border-color: var(--hi); }
+  .btn.primary:hover { background: #fff; border-color: #fff; }
+  .portrait { margin: 0; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 5/6; object-fit: cover; border-radius: 14px; }
+  .portrait figcaption { width: max-content; max-width: 100%; margin-top: 12px; padding: 6px 14px 7px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 72%, transparent); font-size: 16px; line-height: 1.4; }
+  .portrait figcaption span { display: block; color: var(--dim); }
 
-  .parser { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; margin-top: 64px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-  .pane { padding: 26px 28px 30px; }
-  .pane h2 { font-size: 14px; font-weight: 500; color: var(--dim); margin: 0 0 18px; display: flex; justify-content: space-between; }
-  .doc { background: var(--paper); color: #2A2560; font-size: 19px; line-height: 1.75; }
-  .doc h2 { color: #6D67A8; }
-  .doc p { margin: 0 0 12px; }
-  .doc mark { background: transparent; color: inherit; border-radius: 3px; padding: 0 2px; transition: background .35s; }
-  .doc mark.on { background: var(--hi); }
-  .doc mark.low.on { background: #FFC4CF; }
-  .out { background: var(--ink-2); font-family: var(--mono); font-size: 14.5px; line-height: 1.9; }
-  .out pre { margin: 0; white-space: pre-wrap; }
-  .out .row { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; display: block; }
-  .out .row.on { opacity: 1; transform: none; }
-  .k { color: #B9B3FF; } .s { color: var(--hi); } .n { color: var(--mint); } .nul { color: var(--coral); }
-  .conf { display: inline-block; font-size: 11.5px; padding: 0 7px; border-radius: 99px; margin-left: 8px; vertical-align: 1px; border: 1px solid currentColor; }
-  .conf.hi { color: var(--mint); } .conf.lo { color: var(--coral); }
-  .status { margin-top: 18px; font-family: var(--display); font-size: 15px; color: var(--dim); min-height: 1.5em; }
-  .status b { color: var(--mint); font-weight: 600; }
-  .replay { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 99px; padding: 2px 12px; cursor: pointer; }
-  .replay:hover { color: var(--paper); border-color: var(--dim); }
+  /* name switcher */
+  .langs { position: relative; z-index: 2; width: max-content; display: flex; gap: 4px; margin: 16px 0 0 -10px; font-size: 16px; }
+  .langs button { font: inherit; line-height: 1.5; color: var(--dim); background: none; border: 0; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+  .langs button:hover { color: var(--paper); }
+  .langs button[aria-pressed="true"] { color: var(--paper); background: var(--ink-3); }
+
+  /* portrait gets read like a document */
+  .pic { position: relative; border-radius: 14px; overflow: hidden; cursor: pointer; border: 0; padding: 0; background: none; display: block; width: 100%; }
+  .pic .beam { position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(transparent, rgba(255,228,92,.42)); border-bottom: 2px solid var(--hi); transform: translateY(-110%); }
+  .pic .box { position: absolute; border: 2px solid var(--hi); border-radius: 5px; opacity: 0; transform: scale(1.12); transition: opacity .25s, transform .25s; }
+  .pic .box b { position: absolute; left: -2px; bottom: 100%; margin-bottom: -1px; background: var(--hi); color: var(--on-hi); font: 600 12px/1.5 var(--mono); padding: 0 6px; border-radius: 4px 4px 4px 0; white-space: nowrap; }
+  .pic .box.on { opacity: 1; transform: none; }
+
+  /* theme menu */
+  .right { display: flex; align-items: center; gap: 26px; }
+  .theme { position: relative; }
+  .theme > button { display: flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; color: var(--paper); background: var(--ink-2); border: 1px solid var(--edge); border-radius: 99px; padding: 5px 14px 5px 7px; cursor: pointer; }
+  .sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--a); background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); flex: none; }
+  .theme > button .sw { --a: var(--hi); --b: var(--ink); }
+  .theme-menu { position: absolute; right: 0; top: calc(100% + 10px); background: var(--ink-2); border: 1px solid var(--edge); border-radius: 14px; padding: 6px; display: grid; min-width: 178px; }
+  .theme-menu[hidden] { display: none; }
+  .theme-menu button { display: flex; align-items: center; gap: 10px; font: inherit; font-size: 16px; text-align: left; color: var(--paper); background: none; border: 0; border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+  .theme-menu button:hover, .theme-menu button[aria-pressed="true"] { background: var(--ink-3); }
+  #gl, #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  main, .foot { position: relative; z-index: 1; }
+  .wipe::view-transition-old(root), .wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.6,0,.1,1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+  ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; width: 100%; object-fit: cover; border-radius: 18px; }
+
+  /* animated once seen */
+  .js .mark-link.wait { background-size: 0 3px; }
+  .mark-link { transition: background-size .7s cubic-bezier(.2,.7,.2,1), color .2s; }
+  .js .won.wait { clip-path: inset(0 100% 0 0); }
+  .won { transition: clip-path .6s cubic-bezier(.2,.7,.2,1); }
+  .runs i { transition: background .2s, height .7s cubic-bezier(.2,.8,.2,1); }
+  .js .runs.wait i { height: 3px; }
+  .packet { position: absolute; left: 0; top: 0; width: 18px; height: 23px; margin: -11px 0 0 -9px; border-radius: 3px; background: var(--hi); z-index: 2; opacity: 0; pointer-events: none; }
+  .packet::before { content: ""; position: absolute; inset: 5px 4px; background: repeating-linear-gradient(var(--on-hi) 0 2px, transparent 2px 5px); }
+  .packet.json::before { content: "{}"; background: none; inset: 0; font: 600 11px/22px var(--mono); color: var(--on-hi); text-align: center; }
+  .flow ol { position: relative; }
+  .flow li::after { transition: transform .25s, box-shadow .25s; }
+  .flow li.hit::after { transform: scale(1.35); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hi) 35%, transparent); }
+  .fork div { transition: background .3s; border-radius: 0 6px 6px 0; }
+  .fork div.hit { background: color-mix(in srgb, var(--mint) 24%, transparent); }
+  .fork div + div.hit { background: color-mix(in srgb, var(--coral) 26%, transparent); }
+  .messy .w { display: inline-block; white-space: nowrap; }
+  .messy .w span { display: inline-block; transition: transform .9s cubic-bezier(.2,1.3,.4,1); }
+  .js .messy.wait .w .m { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+
+  .btn:not(.primary) { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+  .more li, .earlier, .rest { text-shadow: 0 1px 12px color-mix(in srgb, var(--ink) 80%, transparent); }
+
+  /* 3D tilt */
+  .pic, .card { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; will-change: transform; }
+  .pic.live, .card.live { transition: transform .08s linear; }
+  .pic .box { translate: calc(var(--ry-n, 0) * 1px) calc(var(--rx-n, 0) * -1px); }
+
+  /* project pages */
+  .thumb, .lead-img { cursor: pointer; }
+  .thumb { width: 100%; border: 0; padding: 0; }
+  .card h3 button, .more-btn { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .more-btn { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  dialog.case { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; border-radius: 0; background: linear-gradient(165deg, var(--ink-3), var(--ink) 46%); color: var(--paper); overflow: auto; overscroll-behavior: contain; }
+  .case .wrap { padding-top: 22px; padding-bottom: 70px; }
+  .case-bar .btn { white-space: nowrap; }
+  .case-bar { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  dialog.case button { position: static; }
+  .case-top { display: grid; grid-template-columns: 1fr 1.5fr; gap: 52px; align-items: end; }
+  .case-top h2 { font-size: clamp(46px, 6.4vw, 90px); margin: 14px 0 18px; }
+  .case-top .sum { font-size: 21px; line-height: 1.42; }
+  .case-top img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 18px; }
+  .case-top .links { margin-top: 22px; font-size: 18px; }
+  .case-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: 52px; margin-top: 58px; }
+  .case-body h3 { font-size: 22px; margin-bottom: 10px; } .case-body h3 ~ h3 { margin-top: 30px; }
+  .case-body ol { list-style: none; counter-reset: n; margin: 0; padding: 0; }
+  .case-body li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-top: 1px solid var(--line); }
+  .case-body li::before { content: counter(n); font-weight: 800; font-size: 24px; line-height: 1.2; color: var(--accent); }
+  .case-body li b { display: block; font-weight: 650; font-size: 19px; }
+  .case-body li span { color: var(--dim); }
+  @media (max-width: 560px) { .case-bar .wide { display: none; } .case-bar .btn { padding: 10px 16px; } }
+  @media (max-width: 940px) { .case-top, .case-body { grid-template-columns: 1fr; gap: 28px; } .case-top > :last-child { order: -1; } .case-body { margin-top: 38px; } .case-body > :first-child { order: 2; } }
+
+  /* 3D replay */
+  dialog { width: min(1280px, 95vw); height: min(820px, 92vh); max-width: none; max-height: none; padding: 0; border: 1px solid var(--edge); border-radius: 18px; overflow: hidden; background: #0d1014; }
+  dialog::backdrop { background: rgba(5,4,20,.78); }
+  dialog iframe { width: 100%; height: 100%; border: 0; display: block; }
+  dialog button { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+
+  /* reader */
+  .reader { margin-top: 64px; }
+  .reader-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 0; }
+  .reader-head p { color: var(--dim); font-size: 16px; padding-bottom: 12px; }
+  .tabs { display: flex; gap: 6px; }
+  .tabs button { font: inherit; font-size: 15.5px; font-weight: 600; color: var(--dim); background: var(--ink-2); border: 0; padding: 11px 18px 12px; border-radius: 12px 12px 0 0; cursor: pointer; white-space: nowrap; }
+  .tabs button:hover { color: var(--paper); }
+  .tabs button[aria-selected="true"] { background: var(--doc); color: #2A2560; }
+  .parser { display: grid; grid-template-columns: 1.02fr 1fr; border-radius: 0 16px 16px 16px; overflow: hidden; min-height: 432px; }
+  .pane { padding: 28px 30px 28px; }
+  .doc { background: var(--doc); color: #2A2560; font-size: 20px; line-height: 1.7; }
+  .doc p + p { margin-top: 12px; }
+  .doc.sms { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .doc.sms p { background: var(--bubble); border-radius: 4px 18px 18px 18px; padding: 16px 20px; max-width: 30em; }
+  .doc.sms p + p { margin-top: 12px; }
+  .doc mark { background: linear-gradient(var(--mark, var(--hi)), var(--mark, var(--hi))) no-repeat 0 0 / 0 100%; color: inherit; border-radius: 3px; padding: 1px 2px; transition: background-size .4s ease-out; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .doc mark.low { background-image: linear-gradient(var(--mark-low, #FFB9C6), var(--mark-low, #FFB9C6)); }
+  .doc mark.on { background-size: 100% 100%; }
+  .out { background: var(--ink-2); display: flex; flex-direction: column; }
+  .fields { margin: 0; font-family: var(--mono); font-size: 14.5px; line-height: 1.5; }
+  .fields div { display: grid; grid-template-columns: 142px 1fr auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ink-3); opacity: 0; transition: opacity .3s; }
+  .fields div.on { opacity: 1; }
+  .fields dt { color: var(--key); } .fields dd { margin: 0; color: var(--paper); overflow-wrap: anywhere; }
+  .fields .c { color: var(--mint); } .fields .bad dd, .fields .bad .c { color: var(--coral); }
+  .status { margin-top: auto; padding-top: 20px; font-size: 16.5px; min-height: 3.2em; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+  .replay { font: inherit; font-size: 15px; background: none; border: 1px solid var(--edge); color: var(--paper); border-radius: 99px; padding: 5px 14px; cursor: pointer; flex: none; }
+  .replay:hover { border-color: var(--paper); }
 
   /* sections */
-  section { padding: 90px 0; border-top: 1px solid var(--line); }
-  .sec-head { display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
-  h2.title { font-size: clamp(34px, 4.4vw, 54px); line-height: 1; letter-spacing: -0.03em; margin: 0; font-weight: 700; font-variation-settings: "opsz" 72, "wdth" 85; }
-  .sec-intro { color: var(--dim); margin: 14px 0 0; font-size: 17px; max-width: 30ch; }
+  section { padding: 70px 0 92px; }
+  .head { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; margin-bottom: 40px; }
+  .head p { font-size: 20px; line-height: 1.45; color: var(--dim); max-width: 36ch; margin-top: 20px; }
+  .head h2 { font-size: clamp(46px, 7vw, 92px); }
+  .scene { height: 380px; }
+  .nogl .scene { display: none; }
 
-  /* work timeline */
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline > li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 0 0 46px; position: relative; }
-  .when { color: var(--dim); font-size: 15px; padding-top: 6px; }
-  .role h3 { margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700; }
-  .role .org { color: var(--dim); margin: 2px 0 18px; }
-  .system { border-left: 3px solid var(--hi); padding: 4px 0 4px 20px; margin: 0 0 26px; }
-  .system h4 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
-  .system p { margin: 0; max-width: 62ch; color: var(--paper); }
-  .system .stat { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 0; }
-  .system .stat strong { font-size: 44px; line-height: 1; font-weight: 800; color: var(--hi); letter-spacing: -0.03em; }
-  .system .stat span { color: var(--dim); font-size: 15px; max-width: 30ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-  .chips li { font-size: 14px; border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; color: var(--dim); }
-  .small-roles li { padding-bottom: 22px; }
-  .small-roles h3 { font-size: 20px; }
+  /* work */
+  .job { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; }
+  .job .where { color: var(--dim); margin-top: 6px; }
+  .job h4 { font-size: 22px; font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; }
+  .job .txt { margin-top: 8px; max-width: 60ch; }
+  .tech { color: var(--dim); font-size: 16px; margin-top: 12px; }
+  .flow { grid-column: 1 / -1; background: color-mix(in srgb, var(--ink-2) 88%, transparent); border-radius: 18px; padding: 32px 34px 30px; margin: 4px 0 14px; }
+  .flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr) 1.35fr; gap: 0; }
+  .flow li { position: relative; padding: 26px 22px 0 0; }
+  .flow li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--edge); }
+  .flow li::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); }
+  .flow li:last-child { padding-right: 0; }
+  .flow li:last-child::before { display: none; }
+  .flow li:last-child::after { background: var(--hi); }
+  .flow b { display: block; font-size: 18px; font-weight: 650; }
+  .flow li > span:not(.packet) { display: block; color: var(--dim); font-size: 15.5px; line-height: 1.42; margin-top: 4px; }
+  .fork { display: grid; gap: 10px; margin-top: 10px; }
+  .fork div { border-left: 3px solid var(--mint); padding-left: 12px; font-size: 15.5px; line-height: 1.4; }
+  .fork div + div { border-color: var(--coral); }
+  .accuracy { display: flex; align-items: center; gap: 18px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .accuracy strong { font-size: 58px; line-height: 1; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .accuracy p { max-width: 50ch; line-height: 1.45; }
+  .rest { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; margin-top: 34px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .rest h4 { font-size: 22px; font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; }
+  .job + .rest { border-top: 0; padding-top: 0; }
+  .earlier { list-style: none; margin: 0; padding: 0; }
+  .earlier li + li { margin-top: 18px; }
+  .earlier b { font-weight: 650; } .earlier span { display: block; color: var(--dim); font-size: 16.5px; }
 
   /* builds */
-  .feature { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; padding: 10px 0 60px; }
-  .feature h3 { font-size: clamp(40px, 5.6vw, 76px); line-height: .92; letter-spacing: -0.04em; margin: 0 0 18px; font-weight: 800; font-variation-settings: "opsz" 96, "wdth" 80; }
-  .feature p { max-width: 50ch; margin: 0 0 16px; }
-  .race { background: var(--ink-2); border-radius: 18px; padding: 28px; }
-  .race h4 { margin: 0 0 20px; font-weight: 500; font-size: 15px; color: var(--dim); }
-  .bar { display: grid; grid-template-columns: 64px 1fr 54px; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 15px; }
-  .bar .track { height: 26px; background: #2C2768; border-radius: 6px; overflow: hidden; }
-  .bar .fill { height: 100%; width: 0; border-radius: 6px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-  .bar b { font-weight: 700; text-align: right; }
-  .race small { display: block; color: var(--dim); font-size: 13.5px; margin-top: 16px; line-height: 1.5; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; }
+  .links a { color: var(--accent); text-underline-offset: 4px; }
+  .won { color: var(--on-hi); background: var(--hi); display: inline-block; font-size: 15px; font-weight: 650; border-radius: 4px; padding: 2px 9px; }
+  .lead { background: color-mix(in srgb, var(--ink-2) 88%, transparent); border-radius: 18px; overflow: hidden; }
+  .lead-img { display: block; position: relative; aspect-ratio: 2.25 / 1; overflow: hidden; }
+  .lead-img img { width: 100%; height: 100%; object-fit: cover;  display: block; }
+  .lead-img span { position: absolute; left: 24px; bottom: 22px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 16px; padding: 10px 18px; border-radius: 99px; }
+  .lead-img:hover span { background: var(--hi); color: var(--on-hi); }
+  .lead-body { display: grid; grid-template-columns: 1fr 1.12fr; gap: 52px; padding: 36px 36px 38px; }
+  .lead-body h3 { font-size: 38px; margin: 12px 0 12px; }
+  .lead-body .links, .lead-body .tech { margin-top: 16px; }
+  .runs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; height: 190px; }
+  .runs button { font: inherit; background: none; border: 0; color: var(--dim); padding: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 15px; }
+  .runs i { display: block; background: var(--col); border-radius: 6px 6px 0 0; height: calc(var(--v) * 1.36px); margin: 4px 0 8px; transition: background .2s; }
+  .runs button:hover i { background: var(--col-2); }
+  .runs button[aria-pressed="true"] { color: var(--paper); font-weight: 700; }
+  .runs button[aria-pressed="true"] i { background: var(--hi); }
+  .run-note { margin-top: 16px; min-height: 7.6em; }
+  .run-note p { font-size: 17px; }
+  .blocks { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 8px; min-height: 12px; }
+  .blocks i { width: 16px; height: 9px; border-radius: 3px; background: var(--coral); }
+  .run-note small { color: var(--dim); font-size: 15px; display: block; }
 
-  .builds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 60px; }
-  .builds li { border-top: 1px solid var(--line); padding: 26px 0 30px; }
-  .builds h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; font-weight: 700; }
-  .builds h3 a { text-decoration: none; }
-  .builds h3 a:hover { text-decoration: underline; text-decoration-color: var(--hi); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .builds p { margin: 0; color: var(--dim); max-width: 46ch; }
-  .links { display: flex; gap: 18px; margin-top: 12px; font-size: 15px; }
-  .links a { color: var(--hi); text-underline-offset: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+  .card { background: color-mix(in srgb, var(--ink-2) 88%, transparent); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { display: block; aspect-ratio: 16 / 9; background: var(--ink-3); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .thumb.t img { object-position: 0 0; }
+  .card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+  .card h3 { margin-bottom: 8px; }
+  .card .won { margin-bottom: 12px; }
+  .card p { font-size: 17px; }
+  .card .links { margin-top: auto; padding-top: 18px; }
 
-  /* about grid */
-  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .about h3 { font-size: 17px; font-weight: 600; margin: 0 0 12px; color: var(--hi); }
+  .more { margin-top: 64px; }
+  .more > h3 { margin-bottom: 14px; }
+  .more ul { list-style: none; margin: 0; padding: 0; }
+  .more li { display: grid; grid-template-columns: 220px 1fr 180px; gap: 28px; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .more li:last-child { border-bottom: 1px solid var(--line); }
+  .more b { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .more .tech { margin-top: 2px; font-size: 15.5px; }
+  .more .links { justify-content: flex-end; }
+
+  /* hackathons */
+  .hack { list-style: none; margin: 0; padding: 0; }
+  .hack li { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .hack li:last-child { padding-bottom: 0; }
+  .hack .res { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .hack .res + .res { margin-top: 14px; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 44px; }
+  .about h3 { font-size: 19px; margin-bottom: 10px; letter-spacing: 0; }
   .about ul { list-style: none; margin: 0; padding: 0; }
-  .about li { padding: 6px 0; border-bottom: 1px solid #2C2768; font-size: 16.5px; }
-  .about li span { color: var(--dim); }
+  .about li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; line-height: 1.45; }
+  .about li b { font-weight: 600; } .about li span { color: var(--dim); }
 
-  /* contact */
-  .contact { padding: 120px 0 70px; }
-  .contact .big { font-size: clamp(40px, 8vw, 112px); line-height: .95; letter-spacing: -0.015em; font-weight: 800; margin: 0 0 34px; font-variation-settings: "opsz" 96, "wdth" 88; max-width: 12ch; }
-  .email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: clamp(20px, 2.6vw, 30px); }
-  .email a { text-decoration-color: var(--hi); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-  .copy { font: inherit; font-size: 15px; background: var(--hi); color: var(--ink); border: 0; border-radius: 99px; padding: 6px 16px; cursor: pointer; font-weight: 600; }
-  .elsewhere { display: flex; gap: 28px; margin-top: 30px; font-size: 18px; }
-  footer { color: var(--dim); font-size: 14px; padding: 30px 0 50px; border-top: 1px solid var(--line); }
+  .contact { padding: 60px 0 90px; }
+  .contact .wrap { position: relative; }
+  .contact .scene { position: absolute; right: 28px; top: -76px; width: 38%; height: 420px; }
+  .contact h2, .contact .email { position: relative; }
+  .contact h2 { font-size: clamp(46px, 8.6vw, 118px); line-height: .94; font-weight: 800; max-width: 11ch; margin-bottom: 36px; }
+  .email { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; font-size: clamp(19px, 2.6vw, 30px); }
+  footer { color: var(--dim); font-size: 15px; padding: 26px 0 44px; border-top: 1px solid var(--line); }
 
-
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn { font-size: 16px; font-weight: 600; text-decoration: none; padding: 11px 22px; border-radius: 99px; border: 1px solid var(--line); color: var(--paper); }
-  .btn:hover { border-color: var(--dim); }
-  .btn.primary { background: var(--hi); color: var(--ink); border-color: var(--hi); }
-  .btn.primary:hover { background: #fff; border-color: #fff; }
-  .btn.ghost { border-color: transparent; color: var(--dim); }
-  .btn.ghost:hover { color: var(--paper); }
-  .builds-head { margin-bottom: 44px; }
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-bottom: 56px; }
-  .card { background: var(--ink-2); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-  .card:first-child { grid-column: span 2; flex-direction: row; }
-  .card:first-child .thumb { flex: 1.25; aspect-ratio: 16 / 9; }
-  .card:first-child .card-body { flex: 1; padding: 30px 32px; }
-  .card:first-child h3 { font-size: 32px; }
-  .thumb { display: block; aspect-ratio: 16 / 9; background: #2C2768; overflow: hidden; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-  .thumb:hover img { transform: scale(1.04); }
-  .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; font-weight: 700; }
-  .card h3 a, .builds h3 a { text-decoration: none; }
-  .card p { margin: 0 0 10px; color: var(--dim); font-size: 16.5px; }
-  p.result { color: var(--mint); font-size: 15.5px; }
-  .card .chips, .builds .chips { margin: 4px 0 0; }
-  .builds .chips li { padding: 2px 12px; border: 1px solid var(--line); }
-  .builds p.result { margin-top: 8px; color: var(--mint); }
-  .card .links { margin-top: auto; padding-top: 14px; }
-  @media (max-width: 1000px) {
+  @media (max-width: 940px) {
+    .top, .parser, .head, .job, .rest, .lead-body, .hack li, .about { grid-template-columns: 1fr; }
+    .top { gap: 30px; } h1 { font-size: clamp(50px, 17.6vw, 132px); }
+    .reader-head { gap: 14px; } .reader-head p { order: -1; padding-bottom: 0; width: 100%; }
+    .portrait { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; order: -1; }
+    .pic { border-radius: 50%; } .pic .box { display: none; }
+    .portrait img { aspect-ratio: 1; object-position: 50% 12%; border-radius: 50%; }
+    .portrait figcaption { margin: 0; padding: 0; background: none; }
+    .hero { padding-top: 16px; }
     .cards { grid-template-columns: 1fr; }
-    .card:first-child { grid-column: auto; flex-direction: column; }
-    .card:first-child .thumb { aspect-ratio: 16 / 9; }
+    .head { gap: 6px; margin-bottom: 30px; } .head p { margin-top: 12px; } .scene { height: 270px; }
+    .contact .scene { position: static; width: 100%; height: 280px; }
+    .job, .rest { gap: 12px; } .flow { margin-top: 12px; } .lead-body { gap: 34px; } .hack li { gap: 12px; }
+    .flow ol { grid-template-columns: 1fr; }
+    .flow li, .flow li:last-child { padding: 0 0 22px 32px; }
+    .flow li:last-child { padding-bottom: 0; }
+    .flow li::before { top: 6px; bottom: -6px; left: 6px; right: auto; width: 2px; height: auto; }
+    .flow li::after { top: 6px; }
+    .more li { grid-template-columns: 1fr; gap: 6px; } .more .links { justify-content: flex-start; margin-top: 4px; }
+    section { padding: 48px 0 64px; }
   }
-  @media (max-width: 900px) {
-    .parser, .feature, .sec-head, .about { grid-template-columns: 1fr; }
-    .builds { grid-template-columns: 1fr; }
-    .timeline > li { grid-template-columns: 1fr; gap: 4px; }
-    nav ul { display: none; }
-    .sec-head { gap: 26px; }
-    .out { font-size: 12px; }
-    .pane { padding: 22px 18px 24px; }
-    .doc { font-size: 17px; }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    nav ul { gap: 13px; font-size: 15px; } .right { gap: 12px; }
+    .theme > button { padding: 4px; } .theme > button span { display: none; }
+    .langs { font-size: 15px; } .langs button { padding: 4px 9px; }
+    .reader { margin-top: 46px; }
+    .tabs { width: 100%; } .tabs button { padding: 10px 12px; font-size: 14.5px; flex: 1; }
+    .parser { border-radius: 0 0 16px 16px; }
+    .pane { padding: 22px 18px; } .doc { font-size: 17.5px; }
+    .fields { font-size: 13px; } .fields div { grid-template-columns: 104px 1fr auto; gap: 10px; }
+    .flow { padding: 24px 20px; } .accuracy { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .lead-img { aspect-ratio: 1.4; } .lead-img img { object-position: 42% 50%; } .lead-img span { left: 14px; bottom: 14px; }
+    .lead-body { padding: 24px 20px 26px; } .lead-body h3 { font-size: 32px; }
+    .runs { gap: 6px; } .contact { padding: 80px 0 64px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .out .row, .doc mark, .bar .fill { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="#work">Skip to work</a>
+<div class="bar"><div class="wrap">
   <nav aria-label="Main">
-    <a class="mark" href="#top">phani<span>.</span></a>
+    <a class="mark" href="#top" aria-label="Phani, back to top">phani<span>.</span></a>
+    <div class="right">
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#builds">Builds</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="theme">
+      <button type="button" id="themeBtn" aria-expanded="false" aria-controls="themeMenu" aria-label="Change theme"><i class="sw"></i><span>Theme</span></button>
+      <div class="theme-menu" id="themeMenu" hidden>
+        <button type="button" data-t="pro"><i class="sw" style="--a:#1D3A8F;--b:#FFFFFF"></i>Professional</button>
+        <button type="button" data-t="night"><i class="sw" style="--a:#FFE45C;--b:#17143F"></i>Night</button>
+        <button type="button" data-t="paper"><i class="sw" style="--a:#3A2EC2;--b:#E9E6FF"></i>Paper</button>
+        <button type="button" data-t="monsoon"><i class="sw" style="--a:#FFD23F;--b:#10262B"></i>Monsoon</button>
+        <button type="button" data-t="sankranti"><i class="sw" style="--a:#FFC145;--b:#0A3F75"></i>Sankranti</button>
+      </div>
+    </div>
+    </div>
   </nav>
+</div></div>
 
-  <header class="hero" id="top">
-    <div class="name-stage">
-      <h1 id="name">Phanindra<span class="surname">Maddipatla</span></h1>
-      <canvas id="dust" aria-hidden="true"></canvas>
-    </div>
-    <p class="hint" id="hint">Run your cursor or finger through my name.</p>
-    <p class="lede">I build AI that reads messy documents and hands back clean data. <em>Software engineer at Sagility, Bengaluru.</em></p>
-    <div class="cta">
-      <a class="btn primary" href="#builds">See my work</a>
-      <a class="btn" href="#contact">Get in touch</a>
-      <a class="btn ghost" href="https://github.com/phani06041">GitHub</a>
-    </div>
-
-    <div class="parser" aria-label="Demo: a resume being parsed into JSON">
-      <div class="pane doc">
-        <h2><span>resume_scan.pdf · page 1</span></h2>
-        <p><mark data-f="0">Maddipatla Phanindra</mark> works as a <mark data-f="1">Software Engineer</mark> at <mark data-f="2">Sagility</mark> in <mark data-f="3">Bengaluru</mark>.</p>
-        <p>Builds <mark data-f="4">LLM pipelines that turn OCR'd healthcare documents into structured JSON</mark>, lifting high-priority field accuracy to <mark data-f="5">~97%</mark>.</p>
-        <p>B.Tech in CSE from <mark data-f="6">PES University</mark>. After hours: blood-donor routing, privacy scanners and traffic agents. Sleeps <mark class="low" data-f="7">occasionally</mark>.</p>
-      </div>
-      <div class="pane out">
-        <h2><span>extracted.json</span><button class="replay" type="button" id="replay">Replay</button></h2>
-<pre><span class="row">{</span><span class="row" data-r="0">  <span class="k">"name"</span>: <span class="s">"Maddipatla Phanindra"</span>,<span class="conf hi">0.99</span></span><span class="row" data-r="1">  <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,<span class="conf hi">0.98</span></span><span class="row" data-r="2">  <span class="k">"company"</span>: <span class="s">"Sagility"</span>,<span class="conf hi">0.99</span></span><span class="row" data-r="3">  <span class="k">"city"</span>: <span class="s">"Bengaluru"</span>,<span class="conf hi">0.97</span></span><span class="row" data-r="4">  <span class="k">"specialty"</span>: <span class="s">"LLM document extraction"</span>,<span class="conf hi">0.95</span></span><span class="row" data-r="5">  <span class="k">"field_accuracy"</span>: <span class="n">0.97</span>,<span class="conf hi">0.96</span></span><span class="row" data-r="6">  <span class="k">"education"</span>: <span class="s">"B.Tech CSE, PES University"</span>,<span class="conf hi">0.98</span></span><span class="row" data-r="7">  <span class="k">"sleep_schedule"</span>: <span class="nul">null</span><span class="conf lo">0.12</span></span><span class="row" data-r="8">}</span></pre>
-        <p class="status" id="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </header>
-</div>
-
-<section id="work">
-  <div class="wrap sec-head">
+<main>
+<header class="hero wrap" id="top">
+  <div class="top">
     <div>
-      <h2 class="title">Work</h2>
-      <p class="sec-intro">Production AI in healthcare operations, where a wrong field has real consequences.</p>
+      <div class="name-stage">
+        <h1 id="name">Phanindra<span class="surname">Maddipatla</span></h1>
+        <canvas id="dust" aria-hidden="true"></canvas>
+      </div>
+      <div class="langs" id="langs" role="group" aria-label="See my name in another language">
+        <button type="button" aria-pressed="true" lang="en">English</button>
+        <button type="button" aria-pressed="false" lang="te">తెలుగు</button>
+        <button type="button" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+        <button type="button" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      <p class="lede">I build AI that reads messy documents and hands back clean data.</p>
+      <p class="proof">At Sagility, my pipeline reads medical documents with <a class="mark-link" href="#work">about 97% accuracy</a> on the fields that matter most. After hours I build agents, which won <a class="mark-link" href="#hackathons">two prizes at Stranger Builds 2026</a>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#builds">See what I've built</a>
+        <a class="btn" href="mailto:phanindra.maddipatla@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/mphani/">LinkedIn</a>
+        <a class="btn" href="https://github.com/phani06041">GitHub</a>
+      </div>
     </div>
-    <ol class="timeline">
-      <li>
-        <div class="when">Jun 2024 – now</div>
-        <div class="role">
-          <h3>Software Engineer</h3>
-          <p class="org">Sagility · Bengaluru</p>
-          <div class="system">
-            <h4>Resolution Scanning System</h4>
-            <p>An AI document pipeline that reads unstructured medical documents with OCR and OpenAI, returns structured JSON, and classifies each one as expedited or not and by request type. Confidence scoring sends shaky extractions to a human instead of guessing.</p>
-            <div class="stat"><strong>~97%</strong><span>accuracy on high-priority fields, through prompt refinement, business rules and confidence-based validation</span></div>
-            <ul class="chips"><li>Python</li><li>OCR</li><li>OpenAI</li><li>JSON validation</li><li>Audit reporting</li></ul>
-          </div>
-          <div class="system">
-            <h4>Workforce forecasting</h4>
-            <p>Predicts monthly staffing across operational inventories. Time-series models forecast workload hours, then working calendars, productivity targets and shift schedules turn them into headcount. Erlang C was evaluated for queue-based staffing.</p>
-            <ul class="chips"><li>ARIMA</li><li>Holt-Winters</li><li>Regression</li><li>Erlang C</li></ul>
-          </div>
-        </div>
-      </li>
-      <li class="small-roles">
-        <div class="when">2023 – 2024</div>
-        <div class="role">
-          <h3>Teaching Assistant</h3>
-          <p class="org">PES University · Cloud Computing, DBMS, and OOAD with Java</p>
-        </div>
-      </li>
-      <li class="small-roles">
-        <div class="when">2022 – 2023</div>
-        <div class="role">
-          <h3>Campus Ambassador</h3>
-          <p class="org">Coding Ninjas · promoted test series and hackathons on campus</p>
-        </div>
-      </li>
-    </ol>
+    <figure class="portrait">
+      <button class="pic" id="pic" type="button" aria-label="Scan my photo">
+        <img src="img/phani.jpg" width="640" height="768" alt="Phanindra Maddipatla in a navy suit and clear-framed glasses" />
+        <span class="beam"></span>
+        <span class="box" style="left:25%;top:9%;width:50%;height:52%"><b>engineer 0.99</b></span>
+        <span class="box" style="left:28%;top:30%;width:44%;height:11%"></span>
+        <span class="box" style="left:41%;top:72%;width:18%;height:26%"><b>tie, rare</b></span>
+      </button>
+      <figcaption>Software Engineer, Sagility<span>Bengaluru, India</span></figcaption>
+    </figure>
   </div>
-</section>
 
-<section id="builds">
-  <div class="wrap">
-    <div class="sec-head builds-head">
-      <h2 class="title">Builds</h2>
-      <p class="sec-intro">Things I made to fix problems I actually ran into, mostly in Bengaluru.</p>
+  <div class="reader">
+    <div class="reader-head">
+      <div class="tabs" role="tablist" aria-label="Pick a document to read">
+        <button role="tab" id="t0" aria-controls="panel" aria-selected="true" type="button">My resume</button>
+        <button role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1" type="button">Blood request</button>
+        <button role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1" type="button">Bank SMS</button>
+      </div>
+      <p>Pick one and watch it get read: a scripted demo of what my projects do.</p>
     </div>
-    <div class="cards">
-      <article class="card">
-        <a class="thumb" href="https://youtu.be/FusOGbrEeo4"><img src="https://i.ytimg.com/vi/FusOGbrEeo4/hqdefault.jpg" alt="Blood Bridge demo video" loading="lazy" /></a>
-        <div class="card-body">
-          <h3><a href="https://github.com/phani06041/blood-bridge">Blood Bridge</a></h3>
-          <p>In India, urgent blood requests spread as unverified WhatsApp forwards, and scammers ask for fake “processing fees”. Blood Bridge verifies the request, routes it to nearby blood banks and compatible opt-in donors in Bengaluru, and tracks it until it's met.</p>
-          <p class="result">🏆 Best of the Day at Stranger Builds 2026. Live on ASI:One, with a safe demo mode that never alerts real donors.</p>
-          <ul class="chips"><li>Python</li><li>uAgents</li><li>OpenAI</li><li>ASI:One</li></ul>
-          <div class="links"><a href="https://asi1.ai/ai/agent1qwmsdzdktw8xrl8tz3zhahwr54nw32u9efwq9u57pw0629pa8ldeywy9def">Try the agent</a><a href="https://youtu.be/FusOGbrEeo4">Demo video</a><a href="https://github.com/phani06041/blood-bridge">Code</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="thumb" href="https://youtu.be/5gLTz1Skw8k"><img src="https://i.ytimg.com/vi/5gLTz1Skw8k/hqdefault.jpg" alt="Digital Footprints demo video" loading="lazy" /></a>
-        <div class="card-body">
-          <h3><a href="https://github.com/phani06041/digital-footprints">Digital Footprints</a></h3>
-          <p>A self-privacy scanner. It searches the public web for you, links every finding to its source, estimates how confidently it's really you, scores your exposure and suggests fixes.</p>
-          <p class="result">Deployed on Render, with a recorded walkthrough.</p>
-          <ul class="chips"><li>FastAPI</li><li>Python</li><li>Docker</li><li>Web search</li></ul>
-          <div class="links"><a href="https://digital-footprints.onrender.com/">Live app</a><a href="https://youtu.be/5gLTz1Skw8k">Demo video</a><a href="https://github.com/phani06041/digital-footprints">Code</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="thumb" href="https://safelink-bar6.onrender.com"><img src="vote/img/app-safelink.jpg" alt="SafeLink home page" loading="lazy" /></a>
-        <div class="card-body">
-          <h3><a href="https://github.com/phani06041/safelink">SafeLink</a></h3>
-          <p>Scam texts with links hit everyone's family in India. Paste a suspicious SMS or link and SafeLink opens it in an isolated cloud browser, follows every redirect and explains its verdict in plain words, with a screenshot.</p>
-          <p class="result">Live with automated smoke tests four times a day; catches fake SBI KYC and parcel-fee scams.</p>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>Fetch.ai</li><li>Sandboxed browser</li></ul>
-          <div class="links"><a href="https://safelink-bar6.onrender.com">Live app</a><a href="https://github.com/phani06041/safelink">Code</a></div>
-        </div>
-      </article>
+    <div class="parser" id="panel" role="tabpanel" aria-labelledby="t0">
+      <div class="pane doc" id="doc"></div>
+      <div class="pane out">
+        <dl class="fields" id="fields"></dl>
+        <div class="status"><span id="status" aria-live="polite"></span><button class="replay" type="button" id="replay">Replay</button></div>
+      </div>
     </div>
-    <ul class="builds">
-      <li>
-        <h3><a href="https://github.com/phani06041/silk-board-fixer">Silk Board Fixer</a></h3>
-        <p>An agent that times the traffic signals at Bengaluru's most notorious junction, reads a second-by-second simulator report and rewrites its own playbook.</p>
-        <p class="result">🏆 Runner-up (TrueForge) at Stranger Builds 2026. Score went from 38.3 on the first run to 96.1 by the fourth, on frozen scenarios.</p>
-        <ul class="chips"><li>TypeScript</li><li>Claude</li><li>Simulation</li></ul>
-        <div class="links"><a href="https://youtu.be/gsxnndaB_pY">Demo video</a><a href="https://github.com/phani06041/silk-board-fixer">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/fraud-detection-slm">Fraud Sentinel</a></h3>
-        <p>Scores transactions for fraud: data forensics, prompt-injection defence, behavioural features, Isolation Forest and a small language model.</p>
-        <p class="result">Validates every model answer as strict JSON and falls back to a deterministic score instead of crashing.</p>
-        <ul class="chips"><li>Python</li><li>scikit-learn</li><li>Llama 3.2 1B</li><li>Transformers</li></ul>
-        <div class="links"><a href="https://github.com/phani06041/fraud-detection-slm">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/rag-knowledge-bot">RAG Knowledge Bot</a></h3>
-        <p>A local, privacy-first chatbot over your own PDFs and docs, with per-file filtering, auto-ingest and session memory.</p>
-        <p class="result">Runs fully locally on Llama 3, with Redis caching for repeat questions.</p>
-        <ul class="chips"><li>FastAPI</li><li>LangChain</li><li>ChromaDB</li><li>Redis</li><li>Docker</li></ul>
-        <div class="links"><a href="https://github.com/phani06041/rag-knowledge-bot">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/CityPulse">CityPulse</a></h3>
-        <p>Describe a civic issue in plain words, like "pothole near Silk Board", and it's mapped, merged with duplicate reports and prioritised.</p>
-        <p class="result">Repeat reports raise priority automatically and each complaint gets a reference number.</p>
-        <ul class="chips"><li>Python</li><li>Fetch.ai</li><li>Leaflet</li></ul>
-        <div class="links"><a href="https://citypulse-hk4q.onrender.com">Live app</a><a href="https://github.com/phani06041/CityPulse">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/santa-line">Santa Line</a></h3>
-        <p>Runs a whole Secret Santa over iMessage: join by code, wishlists, a fair draw, anonymous questions and a Christmas reveal.</p>
-        <p class="result">Draw results arrive in iMessage invisible ink; the reveal lands with confetti.</p>
-        <ul class="chips"><li>Python</li><li>FastAPI</li><li>Linq API</li></ul>
-        <div class="links"><a href="https://santa-line-350v.onrender.com">Live app</a><a href="https://github.com/phani06041/santa-line">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/AI_Resume_optimiser">AI Resume Pro</a></h3>
-        <p>Parses a resume in the browser, scores it against a job description and rewrites it, with an AI career coach on every screen.</p>
-        <p class="result">Switches between Gemini and OpenAI automatically when one hits a rate limit.</p>
-        <ul class="chips"><li>JavaScript</li><li>Vite</li><li>Gemini</li><li>OpenAI</li></ul>
-        <div class="links"><a href="https://phani06041.github.io/AI_Resume_optimiser/">Live app</a><a href="https://github.com/phani06041/AI_Resume_optimiser">Code</a></div>
-      </li>
-      <li>
-        <h3><a href="https://github.com/phani06041/AI-LEARNS-TO-PLAY-FLAPPY-BIRD">AI learns Flappy Bird</a></h3>
-        <p>A population of birds evolved with the NEAT genetic algorithm.</p>
-        <p class="result">Generations learn when to flap until they clear pipes on their own.</p>
-        <ul class="chips"><li>Python</li><li>NEAT</li><li>Pygame</li></ul>
-        <div class="links"><a href="https://github.com/phani06041/AI-LEARNS-TO-PLAY-FLAPPY-BIRD">Code</a></div>
-      </li>
+  </div>
+</header>
+
+<section id="work"><div class="wrap">
+  <div class="head"><div>
+    <h2>Work</h2>
+    <p>Production AI in healthcare operations, where a wrong field has real consequences.</p></div>
+    <div class="scene" data-k="1" aria-hidden="true"></div>
+  </div>
+  <div class="job">
+    <div><h3>Software Engineer</h3><p class="where">Sagility, Bengaluru<br>June 2024 to now</p></div>
+    <div><h4>Resolution Scanning System</h4>
+      <p class="txt">Reads unstructured medical documents, returns structured JSON, and classifies each one by request type and whether it needs expedited handling. When the model isn't sure, a person decides.</p></div>
+    <div class="flow">
+      <ol>
+        <li><b>Scan</b><span>Unstructured medical documents</span></li>
+        <li><b>OCR</b><span>Pixels become text</span></li>
+        <li><b>Extract</b><span>OpenAI model returns JSON and a class</span></li>
+        <li><b>Validate</b><span>Schema and business rules</span></li>
+        <li><b>Check confidence</b><div class="fork"><div>Confident: structured record, with audit reporting</div><div>Shaky: sent to a human instead of guessing</div></div></li>
+      </ol>
+      <div class="accuracy"><strong>~<span id="n97">97</span>%</strong><p>accuracy on high-priority fields, reached through prompt refinement, business rules and confidence-based validation.</p></div>
+    </div>
+  </div>
+  <div class="rest">
+    <h4>Workforce forecasting</h4>
+    <div><p>Predicts how many people each operation needs, month by month. Time-series models forecast workload hours, then working calendars, productivity targets and shift schedules turn those hours into headcount.</p>
+      <p class="tech">ARIMA, Holt-Winters, regression, with Erlang C evaluated for queues</p></div>
+  </div>
+  <div class="rest">
+    <h4>Before Sagility</h4>
+    <ul class="earlier">
+      <li><b>Teaching Assistant, PES University</b><span>2023 to 2024. Cloud Computing, DBMS, OOAD with Java</span></li>
+      <li><b>Campus Ambassador, Coding Ninjas</b><span>2022 to 2023</span></li>
     </ul>
   </div>
-</section>
+</div></section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:50px">
-      <h2 class="title">About</h2>
-      <p class="sec-intro" style="max-width:56ch;margin:0;color:var(--paper);font-size:19px">I studied computer science at PES University on a merit scholarship, and now spend my days making language models behave in places where accuracy matters. Evenings go to hackathons and to whatever Bengaluru problem is annoying me that week. I speak Telugu, English, Kannada and Hindi.</p>
-    </div>
-    <div class="about">
-      <div>
-        <h3>Toolkit</h3>
-        <ul>
-          <li>Python, SQL, Java, C</li>
-          <li>LLMs, RAG, NLP, GenAI</li>
-          <li>Machine learning, forecasting</li>
-          <li>Power BI, Excel</li>
-          <li>Azure, AWS basics</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Education</h3>
-        <ul>
-          <li>B.Tech CSE, PES University <span>2020–24</span></li>
-          <li>CGPA 8.14</li>
-          <li>DAC Scholarship for academic excellence, years 1–3</li>
-          <li>Class XII <span>96.7%</span> · Class X <span>98%</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Certificates</h3>
-        <ul>
-          <li>Build with AI Bootcamp, Bengaluru</li>
-          <li>AI Pair Programming with GitHub Copilot</li>
-          <li>Deloitte Australia Data Analytics simulation</li>
-          <li>AWS Educate: Introduction to Cloud 101</li>
-          <li>Machine Learning with Python</li>
-        </ul>
-      </div>
-    </div>
+<section id="builds"><div class="wrap">
+  <div class="head"><div>
+    <h2>Builds</h2>
+    <p>Things I made to fix problems I actually ran into, mostly in Bengaluru.</p></div>
+    <div class="scene" data-k="2" aria-hidden="true"></div>
   </div>
-</section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="big">Got a messy problem? Send it over.</p>
-    <div class="email">
-      <a href="mailto:phanindra.maddipatla@gmail.com">phanindra.maddipatla@gmail.com</a>
-      <button class="copy" type="button" id="copy">Copy email</button>
+  <article class="lead">
+    <a class="lead-img" id="open3d" href="https://phani06041.github.io/silk-board-fixer/"><img src="img/silk-board.jpg" width="1400" height="623" alt="3D simulation of Silk Board junction with queued traffic under a metro line" loading="lazy" /><span>Play the 3D replay</span></a>
+    <div class="lead-body">
+      <div>
+        <p class="won">Runner-up, TrueForge challenge</p>
+        <h3>Silk Board Fixer</h3>
+        <p>An agent that times the signals at Bengaluru's most notorious junction. After each run it reads the simulator's report and rewrites its own playbook, then faces the same traffic again.</p>
+        <p class="tech">TypeScript, Claude, TrueForge, deterministic simulator</p>
+        <div class="links"><button type="button" class="more-btn" data-case="silk-board-fixer">How it works</button><a href="https://phani06041.github.io/silk-board-fixer/">3D replay</a><a href="https://youtu.be/gsxnndaB_pY">Demo video</a><a href="https://github.com/phani06041/silk-board-fixer">Code</a></div>
+      </div>
+      <div>
+        <div class="runs" role="group" aria-label="Score out of 100 for each run">
+            <button type="button" aria-pressed="false" data-i="0" aria-label="Run 1, score 38.3"><span>38.3</span><i style="--v:38.3"></i>Run 1</button>
+            <button type="button" aria-pressed="false" data-i="1" aria-label="Run 2, score 91.4"><span>91.4</span><i style="--v:91.4"></i>Run 2</button>
+            <button type="button" aria-pressed="false" data-i="2" aria-label="Run 3, score 87.6"><span>87.6</span><i style="--v:87.6"></i>Run 3</button>
+            <button type="button" aria-pressed="true" data-i="3" aria-label="Run 4, score 96.1"><span>96.1</span><i style="--v:96.1"></i>Run 4</button>
+            <button type="button" aria-pressed="false" data-i="4" aria-label="Run 5, score 93.8"><span>93.8</span><i style="--v:93.8"></i>Run 5</button>
+            <button type="button" aria-pressed="false" data-i="5" aria-label="Run 6, score 92.3"><span>92.3</span><i style="--v:92.3"></i>Run 6</button>
+        </div>
+        <div class="run-note" id="runNote" aria-live="polite"></div>
+      </div>
     </div>
-    <div class="elsewhere">
-      <a href="https://www.linkedin.com/in/mphani/">LinkedIn</a>
-      <a href="https://github.com/phani06041">GitHub</a>
-    </div>
+  </article>
+
+  <div class="cards">
+    <article class="card">
+      <button type="button" class="thumb" data-case="blood-bridge" aria-label="Open the blood-bridge project page" tabindex="-1"><img src="https://i.ytimg.com/vi/FusOGbrEeo4/maxresdefault.jpg" alt="Blood Bridge demo video" loading="lazy" /></button>
+      <div class="card-body">
+        <p class="won">Best of the Day, Bengaluru</p>
+        <h3><button type="button" data-case="blood-bridge">Blood Bridge</button></h3>
+        <p>Urgent blood requests travel as unverified WhatsApp forwards. This agent verifies the request, blocks “processing fee” scams, finds nearby blood banks and compatible donors, and tracks it until it's met.</p>
+        <p class="tech">Python, uAgents, ASI:One</p>
+        <div class="links"><button type="button" class="more-btn" data-case="blood-bridge">How it works</button><a href="https://asi1.ai/ai/agent1qwmsdzdktw8xrl8tz3zhahwr54nw32u9efwq9u57pw0629pa8ldeywy9def">Try the agent</a><a href="https://youtu.be/FusOGbrEeo4">Video</a><a href="https://github.com/phani06041/blood-bridge">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <button type="button" class="thumb t" data-case="safelink" aria-label="Open the safelink project page" tabindex="-1"><img src="img/safelink.jpg" alt="SafeLink home page" loading="lazy" /></button>
+      <div class="card-body">
+        <h3><button type="button" data-case="safelink">SafeLink</button></h3>
+        <p>Paste a suspicious SMS or link. SafeLink opens it in an isolated cloud browser, follows every redirect and explains its verdict in plain words. A live smoke test runs against it four times a day.</p>
+        <p class="tech">Python, FastAPI, Fetch.ai, sandboxed browser</p>
+        <div class="links"><button type="button" class="more-btn" data-case="safelink">How it works</button><a href="https://safelink-bar6.onrender.com">Live app</a><a href="https://github.com/phani06041/safelink">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <button type="button" class="thumb" data-case="digital-footprints" aria-label="Open the digital-footprints project page" tabindex="-1"><img src="https://i.ytimg.com/vi/5gLTz1Skw8k/maxresdefault.jpg" alt="Digital Footprints demo video" loading="lazy" /></button>
+      <div class="card-body">
+        <h3><button type="button" data-case="digital-footprints">Digital Footprints</button></h3>
+        <p>See what the public web knows about you. It links every finding to its source, estimates whether it's really you, scores your exposure and suggests fixes.</p>
+        <p class="tech">Python, FastAPI, Docker, web search</p>
+        <div class="links"><button type="button" class="more-btn" data-case="digital-footprints">How it works</button><a href="https://digital-footprints.onrender.com/">Live app</a><a href="https://youtu.be/5gLTz1Skw8k">Video</a><a href="https://github.com/phani06041/digital-footprints">Code</a></div>
+      </div>
+    </article>
   </div>
-</section>
 
-<div class="wrap"><footer>Phanindra Maddipatla · Bengaluru · 2026</footer></div>
+  <div class="more">
+    <h3>More builds</h3>
+    <ul>
+        <li><b>Fraud Sentinel</b><div><p>Scores transactions with behavioural features, Isolation Forest and a small language model, with defences against prompt injection. Every model answer is checked as strict JSON, with a deterministic score to fall back on.</p><p class="tech">Python, scikit-learn, Llama 3.2 1B</p></div><div class="links"><a href="https://github.com/phani06041/fraud-detection-slm">Code<span class="vh"> for Fraud Sentinel</span></a></div></li>
+        <li><b>RAG Knowledge Bot</b><div><p>A chatbot over your own PDFs and docs that never leaves your machine, with per-file filtering and cached repeat questions.</p><p class="tech">FastAPI, LangChain, ChromaDB, Redis, Docker</p></div><div class="links"><a href="https://github.com/phani06041/rag-knowledge-bot">Code<span class="vh"> for RAG Knowledge Bot</span></a></div></li>
+        <li><b>CityPulse</b><div><p>Report “pothole near Silk Board” in plain words. It gets mapped, merged with duplicate reports and prioritised.</p><p class="tech">Python, Fetch.ai, Leaflet</p></div><div class="links"><a href="https://citypulse-hk4q.onrender.com">Live app<span class="vh"> for CityPulse</span></a><a href="https://github.com/phani06041/CityPulse">Code<span class="vh"> for CityPulse</span></a></div></li>
+        <li><b>Santa Line</b><div><p>A whole Secret Santa over iMessage: join by code, wishlists, a fair draw and anonymous questions.</p><p class="tech">Python, FastAPI, Linq API</p></div><div class="links"><a href="https://santa-line-350v.onrender.com">Live app<span class="vh"> for Santa Line</span></a><a href="https://github.com/phani06041/santa-line">Code<span class="vh"> for Santa Line</span></a></div></li>
+        <li><b>AI Resume Pro</b><div><p>Scores a resume against a job description and rewrites it. Switches between Gemini and OpenAI when one hits a rate limit.</p><p class="tech">JavaScript, Vite, Gemini, OpenAI</p></div><div class="links"><a href="https://phani06041.github.io/AI_Resume_optimiser/">Live app<span class="vh"> for AI Resume Pro</span></a><a href="https://github.com/phani06041/AI_Resume_optimiser">Code<span class="vh"> for AI Resume Pro</span></a></div></li>
+        <li><b>AI learns Flappy Bird</b><div><p>A population of birds that evolves until it can clear pipes on its own.</p><p class="tech">Python, NEAT, Pygame</p></div><div class="links"><a href="https://github.com/phani06041/AI-LEARNS-TO-PLAY-FLAPPY-BIRD">Code<span class="vh"> for AI learns Flappy Bird</span></a></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="hackathons"><div class="wrap">
+  <div class="head"><div>
+    <h2>Hackathons</h2>
+    <p>A deadline and a hard problem is my idea of a good weekend.</p></div>
+    <div class="scene" data-k="3" aria-hidden="true"></div>
+  </div>
+  <ul class="hack">
+    <li><h3>Stranger Builds 2026</h3><div>
+      <p class="res"><span class="won">Runner-up, TrueForge challenge</span> Silk Board Fixer</p>
+      <p class="res"><span class="won">Best of the Day, Bengaluru</span> Blood Bridge</p></div></li>
+    <li><h3>Merry Shipmas 2026</h3><p>Three apps shipped in one week: SafeLink, CityPulse and Santa Line.</p></li>
+  </ul>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head"><div>
+    <h2>About</h2>
+    <p style="color:var(--paper)">I studied computer science at PES University on a merit scholarship, and now spend my days making language models behave in places where accuracy matters. I speak Telugu, English, Kannada and Hindi.</p></div>
+    <div class="scene" data-k="4" aria-hidden="true"></div>
+  </div>
+  <div class="about">
+    <div><h3>Toolkit</h3><ul>
+      <li><b>AI</b> <span>LLM pipelines, agents, RAG, OCR, NLP</span></li>
+      <li><b>Data science</b> <span>Machine learning, forecasting, scikit-learn</span></li>
+      <li><b>Languages</b> <span>Python, SQL, TypeScript, JavaScript, Java, C</span></li>
+      <li><b>Backend</b> <span>FastAPI, Docker, Redis, ChromaDB</span></li>
+      <li><b>Cloud and BI</b> <span>Azure, AWS basics, Power BI, Excel</span></li>
+    </ul></div>
+    <div><h3>Education</h3><ul>
+      <li>B.Tech CSE, PES University <span>2020 to 2024, CGPA 8.14</span></li>
+      <li>DAC Scholarship <span>for academic excellence, years 1 to 3</span></li>
+      <li>Class XII <span>96.7%</span></li>
+      <li>Class X <span>98%</span></li>
+    </ul></div>
+    <div><h3>Certificates</h3><ul>
+      <li>Build with AI Bootcamp, Bengaluru</li>
+      <li>AI Pair Programming with GitHub Copilot</li>
+      <li>Machine Learning with Python</li>
+      <li>Deloitte Australia Data Analytics simulation</li>
+      <li>AWS Educate, Introduction to Cloud 101</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="scene" data-k="5" aria-hidden="true"></div>
+  <h2 class="messy" id="messy">Got a messy problem? Send it over.</h2>
+  <div class="email">
+    <a class="mark-link" href="mailto:phanindra.maddipatla@gmail.com">phanindra.maddipatla@gmail.com</a>
+    <button class="btn primary" type="button" id="copy">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/mphani/">LinkedIn</a>
+    <a class="btn" href="https://github.com/phani06041">GitHub</a>
+  </div>
+</div></section>
+</main>
+<dialog id="case" class="case" aria-labelledby="caseT"><div class="wrap">
+  <div class="case-bar"><button class="btn" type="button" id="caseX">Back<span class="wide">&nbsp;to all work</span></button><button class="btn primary" type="button" id="caseN">Next project</button></div>
+  <div class="case-top"><div><p class="won" id="caseW"></p><h2 id="caseT"></h2><p class="sum" id="caseS"></p><div class="links" id="caseL"></div></div><img id="caseI" alt="" /></div>
+  <div class="case-body"><div id="caseA"></div><ol id="caseB"></ol></div>
+</div></dialog>
+<dialog id="dlg" aria-label="Silk Board Fixer 3D replay"><button class="btn primary" type="button">Close</button></dialog>
+<div class="wrap foot"><footer>Phanindra Maddipatla, Bengaluru, 2026</footer></div>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const marks = [...document.querySelectorAll('.doc mark')];
-  const rows = [...document.querySelectorAll('.out .row')];
-  const status = document.getElementById('status');
-  let timers = [];
+  const $ = id => document.getElementById(id);
 
-  function finish() {
-    status.innerHTML = '<b>7 of 8 fields extracted.</b> sleep_schedule sent to human review.';
+  // Document reader. In doc text, [[n|words]] is the phrase that fills field n.
+  const DOCS = [
+    { text: ['[[0|Phanindra Maddipatla]] is a [[1|Software Engineer]] at [[2|Sagility]] in [[3|Bengaluru]].',
+             'Builds [[4|LLM pipelines that turn scanned healthcare documents into structured JSON]], with [[5|~97%]] accuracy on high-priority fields.',
+             'B.Tech in CSE from [[6|PES University]]. Sleeps [[7|occasionally]].'],
+      f: [['name','Phanindra Maddipatla'],['role','Software Engineer'],['company','Sagility'],['city','Bengaluru'],['specialty','Document AI'],['accuracy','0.97'],['education','B.Tech CSE'],['sleep','unclear','review']],
+      end: 'Seven fields filled. Sleep schedule sent to human review.' },
+    { sms: 1, text: ['URGENT!! Need [[1|2 units]] [[0|B+ve]] blood at [[2|Apollo Hospital, Bannerghatta Road]] [[3|today]].',
+             'Pls pay [[4|₹500 processing fee]] to UPI to confirm donor. Fwd to all groups 🙏'],
+      f: [['blood_group','B positive'],['units','2'],['hospital','Apollo, Bannerghatta Rd'],['needed_by','today'],['asks_money','₹500 by UPI','blocked']],
+      end: 'Blocked. Real donors are never asked to pay. <a class="mark-link" href="#builds">Blood Bridge</a> does this.' },
+    { sms: 1, text: ['Dear customer, your [[0|SBI]] account will be [[1|blocked today]].',
+             'Update KYC now at [[2|sbi-kyc-update.top/login]] and [[3|enter OTP]].'],
+      f: [['claims_to_be','State Bank of India'],['pressure','account blocked today','warning'],['link','not an SBI website','danger'],['asks_for','one-time password','danger']],
+      end: 'Scam. Don\'t open it. <a class="mark-link" href="#builds">SafeLink</a> does this.' }
+  ];
+  const PLAIN = { text: [...DOCS[0].text.slice(0, 2), 'B.Tech in CSE from [[6|PES University]]. [[7|Handwritten note, smudged]].'],
+    f: [...DOCS[0].f.slice(0, 7), ['note', 'unreadable', 'review']], end: 'Seven fields filled. The smudged note goes to a human.' };
+  const doc = $('doc'), fields = $('fields'), status = $('status'), panel = $('panel');
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  let timers = [], cur = 0;
+  function read(i) {
+    cur = i; timers.forEach(clearTimeout); timers = [];
+    const d = !i && document.documentElement.dataset.theme === 'pro' ? PLAIN : DOCS[i];
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 't' + i);
+    doc.className = 'pane doc' + (d.sms ? ' sms' : '');
+    doc.innerHTML = d.text.map(p => '<p>' + p.replace(/\[\[(\d+)\|(.+?)\]\]/g, (_, n, w) => `<mark data-f="${n}" class="${d.f[n][2] ? 'low' : ''}">${w}</mark>`) + '</p>').join('');
+    fields.innerHTML = d.f.map(([k, v, bad]) => `<div class="${bad ? 'bad' : ''}"><dt>${k}</dt><dd>${v}</dd><span class="c">${bad || 'ok'}</span></div>`).join('');
+    status.textContent = 'Reading…';
+    const step = n => { doc.querySelector(`[data-f="${n}"]`).classList.add('on'); fields.children[n].classList.add('on'); };
+    const done = () => { status.innerHTML = d.end; };
+    if (reduce) { d.f.forEach((_, n) => step(n)); done(); return; }
+    d.f.forEach((_, n) => timers.push(setTimeout(() => step(n), 450 + n * 480)));
+    timers.push(setTimeout(done, 550 + d.f.length * 480));
   }
-  function run() {
-    timers.forEach(clearTimeout); timers = [];
-    marks.forEach(m => m.classList.remove('on'));
-    rows.forEach(r => r.classList.remove('on'));
-    if (reduce) { marks.forEach(m => m.classList.add('on')); rows.forEach(r => r.classList.add('on')); finish(); return; }
-    status.textContent = 'Reading document…';
-    rows[0].classList.add('on');
-    marks.forEach((m, i) => {
-      timers.push(setTimeout(() => {
-        m.classList.add('on');
-        document.querySelector(`.row[data-r="${i}"]`).classList.add('on');
-      }, 500 + i * 520));
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => read(i));
+    t.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { const j = (i + n + tabs.length) % tabs.length; read(j); tabs[j].focus(); }
     });
-    timers.push(setTimeout(() => { rows[rows.length - 1].classList.add('on'); finish(); }, 500 + marks.length * 520));
+  });
+  $('replay').addEventListener('click', () => read(cur));
+  read(0);
+
+  // Silk Board runs, from runs/summary.csv in the repo
+  const RUNS = [
+    [172, 'Started from the textbook method. It scored worse than giving every road an equal 40 seconds.'],
+    [71, 'Measured how fast each road really moves, then switched to longer cycles.'],
+    [75, 'Gave Electronic City extra time as a cushion. It backfired.'],
+    [67, 'Spotted the dip in its own score history, undid its bad rule and added a capacity check.'],
+    [69, 'Tried to fix the last few minutes of rush hour. No real gain.'],
+    [70, 'Same playbook, loaded as a proper skill. The curve has levelled off.']
+  ];
+  const runBtns = [...document.querySelectorAll('.runs button')];
+  function run(i) {
+    runBtns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    const [w, note] = RUNS[i];
+    $('runNote').innerHTML = `<p>${note}</p><div class="blocks" aria-hidden="true">${'<i></i>'.repeat(Math.round(w / 5))}</div><small>Average wait per vehicle: ${w} seconds. Each block is 5 seconds.</small>`;
   }
-  document.getElementById('replay').addEventListener('click', run);
-  run();
+  runBtns.forEach((b, i) => b.addEventListener('click', () => run(i)));
+  run(3);
 
+  // Nav highlight
+  const links = [...document.querySelectorAll('nav ul a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('here', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('header[id], section[id]').forEach(s => spy.observe(s));
 
-  // Name made of particles: assembles on load, scatters from the pointer, drifts home
-  (function dust() {
-    const stage = document.querySelector('.name-stage');
-    const h1 = document.getElementById('name');
-    const cv = document.getElementById('dust');
-    if (!cv.getContext || !document.fonts) return;
-    const ctx = cv.getContext('2d');
-    const PAD = 60;
-    const COLORS = ['#EDEBFF', '#EDEBFF', '#EDEBFF', '#FFE45C', '#7EE0B5', '#B9B3FF'];
-    let parts = [], W = 0, H = 0, dpr = 1, raf = 0, visible = true;
-    const mouse = { x: -9999, y: -9999 };
+  // Name made of particles: scatters from the pointer, re-forms in the four languages I speak
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const dust = (() => {
+    const stage = document.querySelector('.name-stage'), h1 = $('name'), cv = $('dust'), ctx = cv.getContext('2d');
+    const NAMES = [
+      { font: '"Bricolage Grotesque", system-ui, sans-serif', lines: ['Phanindra', 'Maddipatla'] },
+      { font: '"Baloo Tammudu 2", sans-serif', lines: ['ఫణీంద్ర', 'మద్దిపట్ల'] },
+      { font: '"Baloo Tamma 2", sans-serif', lines: ['ಫಣೀಂದ್ರ', 'ಮದ್ದಿಪಟ್ಲ'] },
+      { font: '"Baloo 2", sans-serif', lines: ['फणीन्द्र', 'मद्दिपट्ल'] }
+    ];
+    const btns = [...document.querySelectorAll('#langs button')];
+    const PAD = 60, mouse = { x: -9999, y: -9999 };
+    let parts = [], pal = [[], []], W = 0, H = 0, raf = 0, visible = true, lang = 0, auto = !reduce, tick = 0;
 
-    function sample() {
-      document.documentElement.classList.add('particles');
-      const r = h1.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.ceil(r.width + PAD * 2); H = Math.ceil(r.height + PAD * 2);
-      cv.width = W * dpr; cv.height = H * dpr;
+    function targets() {
+      const N = NAMES[lang], base = parseFloat(getComputedStyle(h1).fontSize), lh = base * 0.88;
+      const colW = stage.parentElement.clientWidth, left = stage.getBoundingClientRect().left;
+      W = Math.ceil(PAD + colW + Math.max(0, Math.min(40, document.documentElement.clientWidth - left - colW)));
+      H = Math.ceil(lh * 2 + PAD * 2);
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const cs = getComputedStyle(h1);
-      let fs = parseFloat(cs.fontSize);
-      const lh = parseFloat(cs.lineHeight) || fs * 0.88;
-      const off = document.createElement('canvas');
-      off.width = W; off.height = H;
-      const o = off.getContext('2d');
-      const setFont = () => { o.font = `800 ${fs}px "Bricolage Grotesque", system-ui, sans-serif`; try { o.fontStretch = 'semi-condensed'; } catch (e) {} };
-      setFont();
-      const widest = Math.max(o.measureText('Phanindra').width, o.measureText('Maddipatla').width);
-      if (widest > r.width) { fs *= r.width / widest; setFont(); }
-      o.textBaseline = 'alphabetic';
-      const base = (i) => PAD + lh * i + lh * 0.84;
-      o.fillStyle = '#fff';
-      o.fillText('Phanindra', PAD, base(0));
-      o.strokeStyle = '#fff';
-      o.strokeText('Maddipatla', PAD, base(1));
-
-      const gap = Math.max(3, Math.round(fs / 34));
-      const gap2 = Math.max(2, Math.round(gap * 0.7));
-      o.clearRect(0, 0, W, H);
-      o.fillText('Phanindra', PAD, base(0));
-      o.lineWidth = gap2 * 1.15; o.lineJoin = 'round';
-      o.strokeText('Maddipatla', PAD, base(1));
-      const data = o.getImageData(0, 0, W, H).data;
-      const split = Math.round(PAD + lh);
-      const old = parts; parts = [];
-      const scan = (y0, y1, g, filled) => {
-        for (let y = y0; y < y1; y += g) {
-          for (let x = 0; x < W; x += g) {
-            if (data[(y * W + x) * 4 + 3] > 128) {
-              const prev = old[parts.length];
-              parts.push({
-                hx: x + (Math.random() - .5) * g * .4, hy: y + (Math.random() - .5) * g * .4,
-                x: prev ? prev.x : Math.random() * W, y: prev ? prev.y : Math.random() * H,
-                vx: 0, vy: 0,
-                c: filled ? COLORS[(Math.random() * COLORS.length) | 0] : (Math.random() < .25 ? '#FFE45C' : '#B9B3FF'),
-                s: filled ? g * 0.78 : g * 0.75
-              });
-            }
-          }
-        }
-      };
-      scan(0, split, gap, true);
-      scan(split, H, gap2, false);
+      const off = document.createElement('canvas'); off.width = W; off.height = H;
+      const o = off.getContext('2d', { willReadFrequently: true });
+      let fs = base * (lang ? 1.05 : 1);
+      const set = () => { o.font = `800 ${fs}px ${N.font}`; };
+      set();
+      const ms = () => N.lines.map(t => o.measureText(t));
+      let m = ms();
+      const wide = Math.max(...m.map(x => x.width)), tall = Math.max(...m.map(x => x.actualBoundingBoxAscent + x.actualBoundingBoxDescent));
+      fs *= Math.min(1, colW / wide, lang ? lh * 0.98 / tall : 1); set(); m = ms();
+      const g = Math.max(base < 80 ? 2.5 : 3, Math.round(base / 34)), out = [];
+      N.lines.forEach((t, i) => {
+        o.clearRect(0, 0, W, H); o.fillStyle = '#fff';
+        const up = m[i].actualBoundingBoxAscent, dn = m[i].actualBoundingBoxDescent;
+        o.fillText(t, PAD, lang ? PAD + lh * (i + .5) + (up - dn) / 2 : PAD + lh * i + lh * .84);
+        const d = o.getImageData(0, 0, W, H).data;
+        for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g)
+          if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 128) out.push([x + (Math.random() - .5) * g * .4, y + (Math.random() - .5) * g * .4, i, g * .8]);
+      });
+      return out;
     }
-
+    const pick = l => pal[l][(Math.random() * pal[l].length) | 0];
+    function form(kick) {
+      const t = targets(); if (!t.length) return;
+      for (let i = t.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [t[i], t[j]] = [t[j], t[i]]; }
+      const n = Math.max(t.length, Math.min(parts.length, t.length * 1.3 | 0));
+      const old = parts; parts = [];
+      for (let i = 0; i < n; i++) {
+        const [hx, hy, l, sz] = t[i % t.length], q = old.length ? old[i % old.length] : { x: Math.random() * W, y: Math.random() * H };
+        const p = { hx, hy, x: q.x, y: q.y, vx: 0, vy: 0, l, s: sz, c: pick(l), k: .03 + Math.random() * .03 };
+        if (kick) { const a = Math.atan2(p.y - H / 2, p.x - W / 3); p.vx = -Math.sin(a) * 13 * Math.random(); p.vy = Math.cos(a) * 9 * Math.random(); }
+        parts.push(p);
+      }
+      if (reduce) still();
+    }
+    const box = p => { ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); };
+    function still() { ctx.clearRect(0, 0, W, H); parts.forEach(p => { p.x = p.hx; p.y = p.hy; box(p); }); }
+    const calm = () => document.documentElement.dataset.theme === 'pro';
     function frame() {
+      if (calm()) { raf = visible ? requestAnimationFrame(frame) : 0; return; }
       ctx.clearRect(0, 0, W, H);
-      const R = 90, R2 = R * R;
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < R2) { const f = (1 - d2 / R2) * 6, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
-        p.vx += (p.hx - p.x) * 0.045; p.vy += (p.hy - p.y) * 0.045;
-        p.vx *= 0.82; p.vy *= 0.82;
-        p.x += p.vx; p.y += p.vy;
-        ctx.fillStyle = p.c;
-        ctx.fillRect(p.x, p.y, p.s, p.s);
+        if (d2 < 8100) { const f = (1 - d2 / 8100) * 6, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx = (p.vx + (p.hx - p.x) * p.k) * .82; p.vy = (p.vy + (p.hy - p.y) * p.k) * .82;
+        p.x += p.vx; p.y += p.vy; box(p);
       }
       raf = visible ? requestAnimationFrame(frame) : 0;
     }
-    function staticDraw() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of parts) { p.x = p.hx; p.y = p.hy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); }
+    async function show(i) {
+      const N = NAMES[i];
+      try { await document.fonts.load(`800 80px ${N.font}`, N.lines.join('')); } catch (e) {}
+      lang = i; btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); form(true);
     }
+    function recolor() { pal = [css('--dots-a').split(','), css('--dots-b').split(',')]; parts.forEach(p => p.c = pick(p.l)); if (reduce) still(); }
 
-    function pointer(e) { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }
-    cv.addEventListener('pointermove', pointer);
-    cv.addEventListener('pointerdown', pointer);
+    btns.forEach((b, i) => b.addEventListener('click', () => { auto = false; show(i); }));
+    const at = e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
+    cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at);
     cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-
-    document.fonts.ready.then(() => {
-      sample();
-      if (reduce) { staticDraw(); return; }
-      frame();
-      new IntersectionObserver(es => {
-        visible = es[0].isIntersecting;
-        if (visible && !raf) raf = requestAnimationFrame(frame);
-      }).observe(stage);
-      let t;
-      window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(sample, 150); });
+    document.fonts.ready.then(async () => {
+      try { await document.fonts.load('800 80px "Bricolage Grotesque"'); } catch (e) {}
+      document.documentElement.classList.add('particles');
+      recolor(); form();
+      if (!reduce) {
+        frame();
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(stage);
+        // One tour of the languages, then rest on English
+        const tour = setInterval(() => {
+          if (!auto) return clearInterval(tour);
+          if (!visible || document.hidden || calm()) return;
+          show(++tick % 4); if (tick === 4) clearInterval(tour);
+        }, 3800);
+      }
+      let t, w = innerWidth;
+      addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => form(), 150); });
     });
+    return { recolor };
   })();
 
-  const btn = document.getElementById('copy');
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('phanindra.maddipatla@gmail.com'); btn.textContent = 'Copied'; }
-    catch { btn.textContent = 'Select the address to copy'; }
-    setTimeout(() => btn.textContent = 'Copy email', 2200);
+  const root = document.documentElement; let recolorSoon;
+  // ---------- The 3D world: 110 boxes that rebuild themselves for each section ----------
+  const world = (() => {
+    const cv = $('gl'), gl = cv.getContext('webgl2', { antialias: true, alpha: true });
+    if (!gl) { document.documentElement.classList.add('nogl'); return { recolor() {} }; }
+    const SKY = `uniform vec3 V, sTop, sBot, sGlow; uniform vec4 sPos; uniform float T, stars, light;
+      float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      vec3 sky(vec2 px) {
+        vec2 u = px / V.xy, q = (px - .5 * V.xy) / V.y; float t = T * .06;
+        vec2 w = q + .16 * vec2(sin(q.y * 3.1 + t * 2.) + sin(q.x * 2.3 - t * 1.4), cos(q.x * 2.7 + t * 1.7) + sin(q.y * 4. + t));
+        vec3 c = mix(sBot, sTop, smoothstep(0., 1., u.y + .10 * sin(q.x * 2. + t)));
+        vec2 d = w - (sPos.xy - .5) * vec2(V.x / V.y, 1.); d.y *= sPos.w;
+        c = mix(c, sGlow, exp(-dot(d, d) * sPos.z) * .5);
+        vec2 e = w - vec2(-.75 + .2 * sin(t), .25 * cos(t * 1.3)); c = mix(c, mix(sGlow, sTop, .35), exp(-dot(e, e) * 5.) * .22);
+        vec2 g = px / 74., id = floor(g), f = fract(g) - vec2(h2(id), h2(id + 7.)); float k = h2(id + 3.);
+        c += stars * step(.62, k) * smoothstep(.022, 0., length(f)) * (.35 + .35 * sin(T * (1. + k) + k * 40.)) * smoothstep(.15, .7, u.y);
+        return c + (h2(px) - .5) / 110.;
+      }`;
+    const VS = `#version 300 es
+      in vec3 a; in vec3 n; in vec3 ip; in vec4 iq; in vec3 is; in vec3 ic; in vec2 ik;
+      uniform vec3 V; out vec3 vN, vL, vC; out vec3 vA; out vec2 vK; flat out float vI; out float vZ;
+      vec3 rot(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+      void main() {
+        vec3 p = ip + rot(iq, a * is); vN = rot(iq, n); vL = n; vA = a; vC = ic; vK = ik; vI = float(gl_InstanceID); vZ = p.z;
+        float w = V.z - p.z, N = 20., F = V.z * 5.;
+        gl_Position = vec4(p.x * 2. * V.z / V.x, p.y * 2. * V.z / V.y, (F + N) / (F - N) * w - 2. * F * N / (F - N), w);
+      }`;
+    const FS = `#version 300 es
+      precision highp float; in vec3 vN, vL, vC; in vec3 vA; in vec2 vK; flat in float vI; in float vZ;
+      ${SKY}
+      uniform vec3 inkc, hi; uniform float dpr; out vec4 o;
+      float h(float x) { return fract(sin(x * 91.7) * 4375.5); }
+      void main() {
+        vec3 c = vC, N = normalize(vN);
+        if (abs(vL.z) > .5 && vK.x > .01) {
+          vec2 u = vA.xy + .5; u.y = 1. - u.y; float r = floor(u.y * 13.), f = fract(u.y * 13.);
+          float len = .45 + .42 * h(r + vI * 7.);
+          float ln = step(.32, f) * step(f, .72) * step(1., r) * step(r, 11.) * step(.12, u.x) * step(u.x, r < 2. ? .5 : len);
+          float mk = step(.5, h(vI + 3.)) * step(abs(r - 3. - floor(h(vI) * 5.)), .1) * step(.1, u.x) * step(u.x, .75);
+          c = mix(c, hi, mk * vK.x * .9); c = mix(c, inkc, ln * vK.x * .5);
+        }
+        if (abs(vL.y) < .5 && vK.y > .01) {
+          vec2 u = vec2(abs(vL.x) > .5 ? vA.z : vA.x, vA.y) + .5; vec2 g = vec2(4., 9.), q = floor(u * g), f = fract(u * g);
+          float w = step(.22, f.x) * step(f.x, .78) * step(.25, f.y) * step(f.y, .75);
+          c = mix(c, h(q.x + q.y * 13. + vI * 31. + vL.x * 5. + vL.z * 9.) > .55 ? hi : c * .55, w * vK.y * .9);
+        }
+        float d = max(dot(N, normalize(vec3(-.35, .7, .62))), 0.);
+        c *= mix(.58, .74, light) + mix(.6, .32, light) * d;
+        o = vec4(mix(c, sky(gl_FragCoord.xy / dpr), clamp(-vZ / (V.z * 1.05), 0., .9)), 1.);
+      }`;
+    const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); document.documentElement.classList.add('nogl'); return { recolor() {} }; }
+    const bp = gl.createProgram();
+    gl.attachShader(bp, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 1., 1.); }'));
+    gl.attachShader(bp, sh(gl.FRAGMENT_SHADER, `#version 300 es\nprecision highp float; ${SKY} uniform float dpr; out vec4 o; void main() { o = vec4(sky(gl_FragCoord.xy / dpr), 1.); }`)); gl.linkProgram(bp);
+    if (!gl.getProgramParameter(bp, gl.LINK_STATUS)) console.warn(gl.getProgramInfoLog(bp), gl.getShaderInfoLog(gl.getAttachedShaders(bp)[1]));
+    gl.enable(gl.DEPTH_TEST);
+    const N = 110, ST = 15, locs = new Map();
+    const set = (g, k, ...v) => { const id = (g === pr ? 'a' : 'b') + k; if (!locs.has(id)) locs.set(id, gl.getUniformLocation(g, k)); gl['uniform' + v.length + 'f'](locs.get(id), ...v); };
+    const vao = gl.createVertexArray(), none = gl.createVertexArray(); gl.bindVertexArray(vao);
+    const cube = []; [[0, 1, 2], [1, 2, 0], [2, 0, 1]].forEach(([x, y, z]) => [-1, 1].forEach(sg => [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].forEach(([i, j]) => {
+      const v = [0, 0, 0], n = [0, 0, 0]; v[x] = i / 2; v[y] = j / 2; v[z] = sg / 2; n[z] = sg; cube.push(...v, ...n); })));
+    const at = (name, size, stride, off, div) => { const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(l, div); };
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(cube), gl.STATIC_DRAW); at('a', 3, 6, 0, 0); at('n', 3, 6, 3, 0);
+    const data = new Float32Array(N * ST); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+    at('ip', 3, ST, 0, 1); at('iq', 4, ST, 3, 1); at('is', 3, ST, 7, 1); at('ic', 3, ST, 10, 1); at('ik', 2, ST, 13, 1);
+
+    // tiny maths
+    const { sin, cos, PI, abs, min, max, floor, hypot } = Math;
+    const ax = (x, y, z, a) => { const l = hypot(x, y, z) || 1, k = sin(a / 2) / l; return [x * k, y * k, z * k, cos(a / 2)]; };
+    const mul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+    const turn = (q, v) => { const [x, y, z, w] = q, [a, b, c] = v, i = w * a + y * c - z * b, j = w * b + z * a - x * c, k = w * c + x * b - y * a, l = -x * a - y * b - z * c; return [i * w - l * x - j * z + k * y, j * w - l * y - k * x + i * z, k * w - l * z - i * y + j * x]; };
+    const mixq = (a, b, t) => { const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1 : 1, q = a.map((v, i) => v * (1 - t) + b[i] * s * t), l = hypot(...q) || 1; return q.map(v => v / l); };
+    const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+    const R = (i, k) => { const x = sin(i * 127.1 + k * 311.7) * 43758.5; return x - floor(x); };
+    let C = {}, light = 0, skies = [], fr = 0;
+    // One night, from midnight to sunrise: top, bottom, glow, then where the glow sits (x, y, tightness, stretch)
+    const NIGHT = [['#0F0B33', '#2A2070', '#6A4BE8', .82, .72, 3, 1], ['#0B1038', '#173A70', '#2B8FE0', .7, .95, 3, 1], ['#150E3E', '#4B2560', '#FF8A5B', .55, -.06, 2.6, 2.4], ['#1A0B30', '#43163F', '#C74A90', .74, .5, 4, 1], ['#0A1530', '#0D3A48', '#1C8A74', .74, .62, 3, 1], ['#1C1550', '#6B3159', '#FFBE5E', .76, .0, 3.4, 2]];
+    const PRO = { hi: '#D9AE52', key: '#C9D5EB', doc: '#FFFFFF', mint: '#5B85CC', coral: '#93A8D2', col: '#46609F', pen: '#2A3967' };
+    const OTHER = { pro: ['#F9FAFC', '#DFE6F1', '#FFFFFF', .72, .8, 2.4, 1], paper: ['#F2F0FF', '#D8D2FF', '#FFF3B8', .8, .7, 3, 1], monsoon: ['#0E2328', '#1E4D52', '#3F858C', .6, 1, 2.4, 1.6], sankranti: ['#093A6E', '#1A5F9E', '#5FB4EE', .78, .1, 2.6, 1.6] };
+    const hex = v => { const x = parseInt(v.slice(1), 16); return [(x >> 16) / 255, (x >> 8 & 255) / 255, (x & 255) / 255]; };
+    const rgb = v => { const x = parseInt(css(v).slice(1), 16); return [(x >> 16) / 255, (x >> 8 & 255) / 255, (x & 255) / 255]; };
+    const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+    // Each scene returns [position, quaternion, size, colour, paper, windows], in pixels around its own centre
+    const paper = i => i % 9 === 0 ? C.hi : i % 4 === 0 ? C.key : C.doc;
+    const HELLO = []; ['101 101 111 101 101', '111 100 110 100 111', '100 100 100 100 111', '100 100 100 100 111', '111 101 101 101 111'].forEach((L, l) => L.split(' ').forEach((row, y) => [...row].forEach((c, x) => { if (c === '1') HELLO.push([l * 4 + x - 9, 2 - y]); })));
+    const SCENES = [
+      // 0: messy pages drifting behind the hero
+      (i, t, w, h) => {
+        const wide = w > 900, side = i % 10 < 7, a = R(i, 1), b = R(i, 2), c = R(i, 3), s = wide ? 74 : 46;
+        const z = !wide ? -h * (.75 + c * .9) : side ? -60 - c * 800 : -900 - c * 600, far = 1 - z / (h * 1.5);
+        const x = (wide && side ? w * (.2 + a * .36) : w * (a - .5) * 1.1) * far;
+        return [[x + sin(t * .2 + i) * 22, ((b - .5) * 1.02 + (wide ? .1 : 0)) * h * far + sin(t * .33 + i * 2) * 26, z], mul(ax(a - .5, b - .5, c - .5, t * (.18 + c * .34) + i), ax(0, 1, 0, i)), [s, s * 1.36, 1.6], side ? paper(i) : C.col, 1, 0];
+      },
+      // 1: my pipeline: messy pages go through the scanner and come out as a tidy block of data
+      (i, t, w, h) => {
+        const g = mul(ax(1, 0, 0, .24), ax(0, 1, 0, -.42 + sin(t * .3) * .06)), W = min(w, 620) * .78, H = min(h, 380) * .92;
+        let p, q = [0, 0, 0, 1], s, c, k = 0;
+        if (i < 4) { const f = H * .3; p = [-W * .1, i < 2 ? (i ? f : -f) : 0, i < 2 ? 0 : (i > 2 ? f : -f)]; s = i < 2 ? [9, 9, f * 2 + 9] : [9, f * 2, 9]; c = C.hi; }
+        else if (i < 50) {
+          const u = ((i - 4) / 46 + t * .035) % 1, m = max(0, 1 - u / .5), e = ease(min(1, u * 9)) * ease(min(1, (1 - u) * 7)), sz = H * .2 * e;
+          p = [(u - .61) * W, (R(i, 1) - .5) * H * 1.05 * m + sin(t + i) * 9 * m, (R(i, 2) - .5) * H * 1.1 * m];
+          q = mixq(ax(0, 1, 0, 1.15), ax(R(i, 3) - .5, R(i, 4) - .5, R(i, 5) - .5, 3 + t * .8 + i), ease(m * 1.6)); s = [sz, sz * 1.36, 2]; c = u > .5 ? C.doc : blend(C.key, C.coral, R(i, 6) * .6); k = 1;
+        } else { const j = i - 50, x = j % 4, y = floor(j / 4) % 5, z = floor(j / 20), d = H * .118, on = (sin(t * 1.6 - (x + y + z) * .7) + 1) / 2; p = [W * .25 + x * d, (y - 2) * d, (z - 1) * d]; s = [d * .72, d * .72, d * .72]; c = blend(C.mint, C.hi, on > .93 ? 1 : 0); }
+        return [turn(g, p), mul(g, q), s, c, k, 0];
+      },
+      // 2: Bengaluru: towers, crossing traffic and a metro line
+      (i, t, w, h) => {
+        const g = mul(ax(1, 0, 0, .56), ax(0, 1, 0, .62 + sin(t * .16) * .3)), S = min(w * .8, h * 1.22), d = S / 9; let p, s, c, win = 0;
+        if (i < 64) { let x = i % 8, z = floor(i / 8); x += x > 3; z += z > 3; const far = hypot(x - 4, z - 4), ht = d * (.45 + R(i, 1) * 1.5 + max(0, 3.8 - far) * 1.25 * R(i, 4)); p = [(x - 4) * d, ht / 2, (z - 4) * d]; s = [d * .74, ht, d * .74]; c = R(i, 2) > .8 ? C.key : C.col; win = 1; }
+        else if (i < 69) { const j = i - 64; if (!j) { p = [0, d * 1.5, d * .32]; s = [S * 1.12, d * .14, d * .36]; c = C.doc; } else { p = [(j - 2.5) * d * 2.4, d * .75, d * .32]; s = [d * .14, d * 1.5, d * .14]; c = C.doc; } }
+        else if (i < 74) { const j = i - 69, x = ((t * .09) % 1 - .5) * S * 1.5 + j * d * .52; p = [x, d * 1.78, d * .32]; const v = abs(x) < S * .56 ? 1 : 0; s = [d * .48 * v, d * .36 * v, d * .28 * v]; c = C.mint; }
+        else { const j = i - 74, lane = j % 2 ? 1 : -1, u = ((j / 36 + t * .045 * (.8 + R(j, 1) * .4)) % 1 - .5) * lane, v = j % 4 < 2 ? 1 : 0; p = v ? [lane * d * .17, d * .1, u * S * 1.04] : [u * S * 1.04, d * .1, lane * d * .17]; s = v ? [d * .15, d * .16, d * .28] : [d * .28, d * .16, d * .15]; c = [C.hi, C.coral, C.doc, C.hi][floor(R(j, 2) * 4)]; }
+        p[1] -= S * .13; return [turn(g, p), g, s, c, 0, win];
+      },
+      // 3: a trophy
+      (i, t, w, h) => {
+        const g = mul(ax(1, 0, 0, .2), ax(0, 1, 0, t * .5)), S = min(h * .46, w * .42); let y, rad, a, b = S * .115, c = C.hi, p, arc = 0;
+        if (i < 16) { a = i / 16; y = -.94; rad = .42; c = C.key; arc = 16; } else if (i < 28) { a = (i - 16) / 12; y = -.8; rad = .27; c = C.key; arc = 12; }
+        else if (i < 36) { a = 0; y = -.68 + (i - 28) * .075; rad = 0; }
+        else if (i < 92) { const j = i - 36, r = floor(j / 14); a = (j % 14) / 14; y = -.02 + r * .22; rad = [.3, .47, .56, .6][r]; arc = 14; b *= 1.52; }
+        else if (i < 106) { const j = i - 92, sd = j % 2 ? 1 : -1, k = floor(j / 2) / 6 * PI; p = [sd * (.63 + sin(k) * .33) * S, (.36 + cos(k) * .32) * S, 0]; b *= .8; }
+        else { const k = t * .9 + (i - 106) * PI / 2; p = [cos(k) * S * 1.05, (.3 + sin(t + i) * .3) * S, sin(k) * S * 1.05]; b *= .7; c = C.mint; }
+        const q = p ? g : mul(g, ax(0, 1, 0, -a * PI * 2)); p = p || [cos(a * PI * 2) * rad * S, y * S, sin(a * PI * 2) * rad * S];
+        return [turn(g, p), q, arc ? [b * .42, i < 28 ? b * 1.3 : b * 1.25, 2 * PI * rad * S / arc * 1.03] : [b, b * 1.25, b], c, 0, 0];
+      },
+      // 4: HELLO
+      (i, t, w, h) => {
+        const g = mul(ax(1, 0, 0, sin(t * .5) * .12 + .1), ax(0, 1, 0, sin(t * .42) * .38)), d = min(w / 24, h / 7.5), L = HELLO.length; let p, s = [d * .92, d * .92, d * .92], c;
+        if (i < L * 2) { const [x, y] = HELLO[i % L], l = i < L ? 0 : 1, li = floor((x + 9) / 4); p = [x * d, y * d + sin(t * 1.5 - li * .7) * d * .32, l ? -d * .95 : 0]; c = l ? (light ? C.key : C.col) : (light ? [C.col, C.mint, C.hi, C.mint, C.col] : [C.hi, C.doc, C.mint, C.key, C.hi])[li]; }
+        else { const k = t * .5 + (i - L * 2) / (N - L * 2) * PI * 2; p = [cos(k) * d * 11, sin(k * 2 + i) * d * 2.6, sin(k) * d * 7]; s = [d * .34, d * .34, d * .34]; c = C.coral; }
+        return [turn(g, p), g, s, c, 0, 0];
+      },
+      // 5: every page, sorted into one neat stack
+      (i, t, w, h) => {
+        const g = mul(ax(1, 0, 0, .5), ax(0, 1, 0, .55 + sin(t * .3) * .16)), S = min(w * .36, h * .44), th = S * .0125, lift = max(0, sin(t * .7 + 1)) * (i === N - 1 ? S * .3 : 0);
+        return [turn(g, [(R(i, 1) - .5) * S * .02, (i - N / 2) * th + lift, (R(i, 2) - .5) * S * .02]), mul(mul(g, ax(0, 1, 0, (R(i, 3) - .5) * .05 + lift / S * .5)), ax(1, 0, 0, -PI / 2)), [S * .78, S * 1.06, th * .82], i === N - 1 ? C.doc : i % 7 === 0 ? C.hi : i % 3 ? C.doc : C.key, i > N - 3 ? 1 : 0, 0];
+      }
+    ];
+
+    const stages = [document.querySelector('.top'), ...document.querySelectorAll('.scene')];
+    let W, H, D, spots = [], raf = 0, mx = 0, my = 0, gx = 0, gy = 0, dp = 1, still = 0, q = 1, last = 0, slow = 0;
+    function measure() {
+      W = document.documentElement.clientWidth; H = innerHeight; D = H * 1.5; const d = dp = max(.8, min(devicePixelRatio || 1, 1.75) * q);
+      cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; gl.viewport(0, 0, cv.width, cv.height);
+      spots = stages.map((e, k) => { const r = e.getBoundingClientRect(); return { x: k ? r.left + r.width / 2 - W / 2 : 0, y: r.top + scrollY + r.height / 2, w: k ? r.width : W, h: k ? r.height : H }; });
+    }
+    function draw(ms) {
+      const t = reduce ? 4 : ms / 1000, sy = scrollY, yOf = k => H / 2 - (spots[k].y - sy);
+      let k = 0; while (k < 5 && spots[k + 1].y - sy < H * 1.28) k++;
+      // p: how far the pages have flown from scene k-1 into scene k
+      const p = k ? min(1, max(0, (H * 1.28 - (spots[k].y - sy)) / (H * .74))) : 1, a = max(0, k - 1), B = spots[k], A = spots[a];
+      const byRaw = yOf(k), shown = byRaw < H / 2 + B.h && byRaw > -H / 2 - B.h;
+      const hero = k === 0 && sy < B.y + H * .55, moving = k > 0 && p < 1;
+      gx += (mx - gx) * .06; gy += (my - gy) * .06;
+      raf = reduce ? 0 : requestAnimationFrame(draw);
+      const gap = ms - last; last = ms; if (gap < 250) slow = slow * .95 + gap * .05;
+      if (slow > 45 && q > .5 && ms > 4000) { q -= .25; slow = 16; measure(); }
+      if (document.hidden || document.querySelector('dialog[open]')) return;
+      const boxes = shown || hero || moving; if (!boxes && !reduce && still++ % 3 && sy === fr) return; fr = sy;
+      const sA = skies[a % skies.length], sB = skies[k % skies.length], m = ease(p), mix3 = j => blend(sA[j], sB[j], m);
+      const paint = g => { gl.useProgram(g); set(g, 'V', W, H, D); set(g, 'sTop', ...mix3(0)); set(g, 'sBot', ...mix3(1)); set(g, 'sGlow', ...mix3(2)); set(g, 'sPos', ...mix3(3)); set(g, 'T', t); set(g, 'stars', skies.length > 1 ? 1 : 0); set(g, 'light', light); set(g, 'dpr', dp); };
+      gl.clear(gl.DEPTH_BUFFER_BIT); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(none); paint(bp); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
+      if (!boxes) return;
+      const ay = min(yOf(a), H / 2 + A.h * .45), tilt = mul(ax(1, 0, 0, -gy * .16), ax(0, 1, 0, gx * .24));
+      for (let i = 0; i < N; i++) {
+        const e = k ? ease(p * 1.7 - R(i, 9) * .7) : 1, o = i * ST; let q, P, S, c, kp, kw;
+        const b = e > 0 ? SCENES[k](i, t, B.w, B.h) : null, f = e < 1 ? SCENES[a](i, t, A.w, A.h) : null;
+        const place = (v, s, y) => { const r = turn(tilt, v[0]); return [r[0] + s.x, r[1] + y, r[2]]; };
+        if (b && f) {
+          const u = place(f, A, ay), v = place(b, B, byRaw), arc = sin(e * PI);
+          P = [u[0] + (v[0] - u[0]) * e + arc * (R(i, 7) - .5) * W * .34, u[1] + (v[1] - u[1]) * e, u[2] + (v[2] - u[2]) * e - arc * H * (.45 + R(i, 8) * .5)];
+          q = mul(ax(R(i, 4) - .5, R(i, 5) - .5, R(i, 6) - .5, arc * 3.4), mixq(mul(tilt, f[1]), mul(tilt, b[1]), e));
+          S = f[2].map((x, j) => x + (b[2][j] - x) * e); c = blend(f[3], b[3], e); kp = f[4] + (b[4] - f[4]) * e; kw = f[5] + (b[5] - f[5]) * e;
+        } else { const v = b || f; P = place(v, b ? B : A, b ? byRaw : ay); q = mul(tilt, v[1]); S = v[2]; c = v[3]; kp = v[4]; kw = v[5]; }
+        data.set(P, o); data.set(q, o + 3); data.set(S, o + 7); data.set(c, o + 10); data[o + 13] = kp; data[o + 14] = kw;
+      }
+      gl.bindVertexArray(vao); paint(pr); set(pr, 'inkc', ...C.pen); set(pr, 'hi', ...C.hi);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, N);
+    }
+    function recolor() {
+      ['hi', 'key', 'doc', 'mint', 'coral', 'col'].forEach(n => { C[n] = rgb('--' + n); });
+      C.pen = rgb('--on-hi'); const o = OTHER[root.dataset.theme];
+      skies = (o ? [o] : NIGHT).map(v => [hex(v[0]), hex(v[1]), hex(v[2]), v.slice(3)]); light = root.dataset.theme === 'paper' || root.dataset.theme === 'pro' ? 1 : 0;
+      if (root.dataset.theme === 'pro') Object.keys(PRO).forEach(n => { C[n] = hex(PRO[n]); });
+      else if (light) { C.mint = [.12, .72, .5]; C.coral = [.95, .36, .47]; }
+      if (reduce && spots.length) draw(0);
+    }
+    addEventListener('pointermove', e => { mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; }, { passive: true });
+    const again = () => { measure(); if (reduce) draw(0); };
+    addEventListener('resize', again); addEventListener('load', again); document.fonts.ready.then(again); new ResizeObserver(again).observe(document.querySelector('main'));
+    if (reduce) addEventListener('scroll', () => draw(0), { passive: true });
+    recolorSoon = () => { recolor(); measure(); if (!reduce) raf = requestAnimationFrame(draw); else draw(0); };
+    return { recolor };
+  })();
+  if (recolorSoon) recolorSoon();
+
+  // Weather for two of the themes
+  const sky = (() => {
+    const cv = $('sky'), c = cv.getContext('2d'); let raf = 0, items = [], kind = '', w, h;
+    const K = ['#FFC145', '#FF7F6B', '#8BE8B6', '#F3F9FF', '#FF9FD0'];
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); }
+    function kite(k, t) {
+      const x = k.x * w + Math.sin(t / 2600 + k.p) * 34, y = k.y * h + Math.cos(t / 1900 + k.p) * 22, s = k.s, a = Math.sin(t / 1700 + k.p) * .22 + .12;
+      c.save(); c.globalAlpha = .75; c.lineWidth = 1.2;
+      const L = w < 700 ? 90 : 210, gr = c.createLinearGradient(x, y, x - 30, y + L); gr.addColorStop(0, 'rgba(243,249,255,.55)'); gr.addColorStop(1, 'rgba(243,249,255,0)');
+      c.strokeStyle = gr; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 6, y + L * .55, x - 34, y + L); c.stroke();
+      c.translate(x, y); c.rotate(a);
+      [[0, -1.2, .9, 0, K[k.c]], [0, -1.2, -.9, 0, K[(k.c + 1) % 5]], [0, 1.2, .9, 0, K[(k.c + 1) % 5]], [0, 1.2, -.9, 0, K[k.c]]].forEach(q => {
+        c.fillStyle = q[4]; c.beginPath(); c.moveTo(0, 0); c.lineTo(q[0] * s, q[1] * s); c.lineTo(q[2] * s, q[3] * s); c.closePath(); c.fill(); });
+      c.fillStyle = K[(k.c + 2) % 5]; c.beginPath(); c.moveTo(0, s * 1.1); c.lineTo(-s * .3, s * 1.65); c.lineTo(s * .3, s * 1.65); c.closePath(); c.fill();
+      c.restore();
+    }
+    function draw(t) {
+      c.clearRect(0, 0, w, h);
+      if (kind === 'monsoon') {
+        c.strokeStyle = 'rgba(170,215,220,.3)'; c.lineWidth = 1.2; c.beginPath();
+        items.forEach(d => { d.y += d.v; d.x -= d.v * .16; if (d.y > h) { d.y = -30; d.x = Math.random() * (w + 160); } c.moveTo(d.x, d.y); c.lineTo(d.x - d.l * .16, d.y + d.l); });
+        c.stroke();
+      } else items.forEach(k => kite(k, t));
+      raf = reduce ? 0 : requestAnimationFrame(draw);
+    }
+    function set(t) {
+      cancelAnimationFrame(raf); raf = 0; size(); c.clearRect(0, 0, w, h); kind = t;
+      if (t === 'monsoon') items = Array.from({ length: Math.min(130, w / 9) }, () => ({ x: Math.random() * (w + 160), y: Math.random() * h, v: 9 + Math.random() * 8, l: 14 + Math.random() * 16 }));
+      else if (t === 'sankranti') items = (w < 700 ? [[.88, .17, 24], [.93, .8, 20]] : [[.955, .2, 26], [.68, .16, 15], [.024, .6, 18], [.972, .72, 20]]).map(([x, y, s], i) => ({ x, y, s: w < 700 ? s * .7 : s, c: i, p: i * 1.9 }));
+      else return;
+      draw(0);
+    }
+    addEventListener('resize', () => set(kind));
+    return { set };
+  })();
+
+  // Themes, with a circle that opens from the button
+  const menu = $('themeMenu'), tBtn = $('themeBtn');
+  const opts = [...menu.querySelectorAll('button')];
+  let ready = false;
+  function applyTheme(t) {
+    root.dataset.theme = t; dust.recolor(); sky.set(t); world.recolor(); if (!cur && ready) read(0); ready = true;
+    document.querySelector('meta[name="theme-color"]').content = css('--ink');
+    opts.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  }
+  const openMenu = o => { menu.hidden = !o; tBtn.setAttribute('aria-expanded', o); };
+  tBtn.addEventListener('click', () => openMenu(menu.hidden));
+  document.addEventListener('click', e => { if (!e.target.closest('.theme')) openMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { openMenu(false); tBtn.focus(); } });
+  opts.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.t, r = tBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    try { localStorage.setItem('phani-theme', t); } catch (e) {}
+    openMenu(false); tBtn.focus({ preventScroll: true });
+    if (reduce || !document.startViewTransition) return applyTheme(t);
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('wipe');
+    const vt = document.startViewTransition(() => applyTheme(t));
+    vt.finished.finally(() => root.classList.remove('wipe'));
+    vt.ready.then(() =>
+      root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  }));
+  applyTheme(root.dataset.theme || 'pro');
+
+  // My photo gets read like a document
+  const pic = $('pic'), boxes = [...pic.querySelectorAll('.box')]; let scanning = false;
+  function scan() {
+    if (scanning || reduce || root.dataset.theme === 'pro') return; scanning = true;
+    pic.querySelector('.beam').animate([{ transform: 'translateY(-110%)' }, { transform: 'translateY(300%)' }], { duration: 1700, easing: 'ease-in-out' });
+    boxes.forEach((b, i) => { setTimeout(() => b.classList.add('on'), [650, 850, 1350][i]); setTimeout(() => b.classList.remove('on'), 4300); });
+    setTimeout(() => { scanning = false; }, 4700);
+  }
+  pic.addEventListener('click', scan); pic.addEventListener('pointerenter', scan); setTimeout(scan, 1800);
+
+  // Run once when scrolled into view
+  const seen = (els, fn, margin = '0px 0px -9% 0px') => {
+    if (reduce) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: margin });
+    els.forEach(e => io.observe(e));
+  };
+  const ink = [...document.querySelectorAll('.proof .mark-link, .email .mark-link, .won')];
+  if (!reduce) ink.forEach(e => e.classList.add('wait'));
+  seen(ink, e => setTimeout(() => e.classList.remove('wait'), 250));
+
+  seen([document.querySelector('.accuracy')], () => {
+    const n = $('n97'), t0 = performance.now();
+    (function up(t) { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(97 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); })(t0);
+  });
+
+  // Silk Board: replay the learning, run by run, until someone takes over
+  const runsEl = document.querySelector('.runs'); let playing = [];
+  if (!reduce) runsEl.classList.add('wait');
+  runBtns.forEach(b => b.addEventListener('click', () => { playing.forEach(clearTimeout); }));
+  seen([runsEl], () => { runsEl.classList.remove('wait'); run(0); [1, 2, 3].forEach(i => playing.push(setTimeout(() => run(i), i * 2600))); });
+
+  // A document travels through the pipeline
+  if (!reduce) {
+    const ol = document.querySelector('.flow ol'), li = [...ol.children], forks = [...ol.querySelectorAll('.fork div')];
+    const pk = document.createElement('span'); pk.className = 'packet'; pk.setAttribute('aria-hidden', 'true'); li[0].appendChild(pk);
+    let on = false, busy = false, trip = 0; const nap = ms => new Promise(r => setTimeout(r, ms));
+    async function travel() {
+      if (busy) return; busy = true;
+      while (on) {
+        const down = getComputedStyle(ol).gridTemplateColumns.split(' ').length === 1, o = li[0].getBoundingClientRect();
+        const pts = li.map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left + 7, r.top - o.top + (down ? 13 : 7)]; });
+        const pos = ([x, y]) => `translate(${x}px,${y}px)`;
+        pk.classList.remove('json'); pk.style.opacity = 1; pk.style.transform = pos(pts[0]);
+        for (let i = 0; i < pts.length; i++) {
+          if (i) { await pk.animate([{ transform: pos(pts[i - 1]) }, { transform: pos(pts[i]) }], { duration: 620, easing: 'ease-in-out' }).finished; pk.style.transform = pos(pts[i]); }
+          if (i === 2) pk.classList.add('json');
+          li[i].classList.add('hit'); await nap(420); li[i].classList.remove('hit');
+        }
+        const f = forks[trip++ % 3 === 1 ? 1 : 0]; f.classList.add('hit'); pk.style.opacity = 0;
+        await nap(1500); f.classList.remove('hit'); await nap(500);
+      }
+      busy = false;
+    }
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) travel(); }, { threshold: .3 }).observe(ol);
+  }
+
+  // The contact line starts messy, then sorts itself out
+  const mess = $('messy');
+  if (!reduce) {
+    mess.setAttribute('aria-label', mess.textContent); mess.setAttribute('role', 'heading'); mess.setAttribute('aria-level', '2');
+    const rnd = n => (Math.random() - .5) * n;
+    mess.innerHTML = mess.textContent.split(' ').map((w, wi) => `<span class="w" aria-hidden="true">${[...w].map(ch => wi > 3 ? ch : `<span class="m" style="--x:${rnd(.6).toFixed(2)}em;--y:${rnd(.9).toFixed(2)}em;--r:${rnd(140) | 0}deg">${ch}</span>`).join('')}</span>`).join(' ');
+    if (root.dataset.theme !== 'pro') mess.classList.add('wait');
+    seen([mess], () => setTimeout(() => mess.classList.remove('wait'), 700), '0px 0px -30% 0px');
+  }
+
+  // Project pages: the card grows into its own page
+  const YT = 'https://youtu.be/', GH = 'https://github.com/phani06041/';
+  const CASES = {
+    'silk-board-fixer': { t: 'Silk Board Fixer', won: 'Runner-up, TrueForge challenge, Stranger Builds 2026', img: '#open3d img',
+      s: 'An agent that times the signals at Bengaluru\'s worst junction, then rewrites its own playbook and tries again.',
+      l: [['3D replay', 'https://phani06041.github.io/silk-board-fixer/'], ['Demo video', YT + 'gsxnndaB_pY'], ['Code', GH + 'silk-board-fixer']],
+      a: [['The result', 'Score went from 38.3 to 96.1 by the fourth run, and the average wait fell from 172 to 67 seconds. Two scenarios it was never given feedback on improved just as much.'], ['What still fails', 'The evening rush and the IPL night. A heavy flow from the city side is still under-served in the last few minutes.']],
+      b: [['Get a scenario', 'Morning rush, monsoon rain, an IPL night. The agent sets the green time for every road, every 15 minutes.'], ['Run the hour', 'A deterministic simulator plays it out second by second.'], ['Read the report', 'It worked out by itself that buses slow one road to about 1,060 vehicles per lane per hour. The true figure was 1,080.'], ['Rewrite the playbook', 'The agent edits its own instructions and commits them. I keep or drop the change, but never edit it.'], ['Go again', 'Same traffic, new playbook.']] },
+    'blood-bridge': { t: 'Blood Bridge', won: 'Best of the Day, Bengaluru, Stranger Builds 2026',
+      s: 'Turns an urgent blood request into a verified, live hunt across nearby blood banks and donors, inside one chat.',
+      l: [['Try the agent', 'https://asi1.ai/ai/agent1qwmsdzdktw8xrl8tz3zhahwr54nw32u9efwq9u57pw0629pa8ldeywy9def'], ['Demo video', YT + 'FusOGbrEeo4'], ['Code', GH + 'blood-bridge']],
+      a: [['The problem', 'Families often have only hours to find blood. WhatsApp forwards are never verified, reach random people, and keep circulating after the need is met. Scammers copy them and ask for a “processing fee”.'], ['Safe to try', 'Demo mode runs the whole flow without alerting a single real donor or hospital.']],
+      b: [['Understand', 'Picks out the blood group, units, hospital, urgency and contact from plain English.'], ['Verify first', 'Checks the hospital is on the map and the numbers make sense. Anything asking donors for money or an OTP is blocked.'], ['Call blood banks', 'Lists the nearest real blood banks with distance and phone number.'], ['Match donors', 'Only compatible donors within 15 km, and only if 90 days have passed since they last gave.'], ['Close the loop', 'Tracks who said yes. Marking it fulfilled stops the request from circulating.']] },
+    'safelink': { t: 'SafeLink', won: '',
+      s: 'Opens suspicious links so you don\'t have to, and tells you in plain words whether it\'s a scam.',
+      l: [['Live app', 'https://safelink-bar6.onrender.com'], ['Code', GH + 'safelink']],
+      a: [['The problem', 'Fake KYC, parcel fee and bank messages reach every family in India, and opening the link to check it is exactly what the scammer wants.'], ['Kept honest', 'Every point in the score comes with a reason. A live smoke test runs four times a day, and popular real sites are tested so they are never called scams.']],
+      b: [['Paste anything', 'A link, or the whole forwarded SMS.'], ['Open it somewhere else', 'The page loads in a throwaway cloud machine that never types, clicks or downloads.'], ['Follow every redirect', 'It takes a screenshot of where the link really ends up and checks how old the domain is.'], ['Score the red flags', 'Fake brand names, requests for an OTP, card, UPI PIN or Aadhaar, new domains, app downloads and pressure words.'], ['Explain', 'A verdict, the reasons, and what to do next.']] },
+    'digital-footprints': { t: 'Digital Footprints', won: '',
+      s: 'Shows you what the public web knows about you, and how to clean it up.',
+      l: [['Live app', 'https://digital-footprints.onrender.com/'], ['Demo video', YT + '5gLTz1Skw8k'], ['Code', GH + 'digital-footprints']],
+      a: [['The problem', 'Most people have no idea how much about them is one search away.'], ['Honest limits', 'It only looks at public information, and match confidence is an estimate. You review each finding before acting on it.']],
+      b: [['Search', 'Looks across the public web for pages that may be about you.'], ['Read', 'Fetches the most promising pages in small batches.'], ['Match', 'Plain rules, not guesswork, show why a page looks like you and what contradicts it.'], ['Score', 'Rates how exposed each finding leaves you.'], ['Fix', 'Suggests how to get it removed. Your session expires, and you can delete it any time.']] }
+  };
+  const cd = $('case'), order = Object.keys(CASES); let open = null;
+  const thumb = k => document.querySelector(CASES[k].img || `.thumb[data-case="${k}"] img`);
+  const morph = fn => reduce || !document.startViewTransition ? (fn(), Promise.resolve()) : document.startViewTransition(fn).finished.catch(() => {});
+  function fill(k) {
+    const c = CASES[k], im = thumb(k); open = k;
+    $('caseT').textContent = c.t; $('caseS').textContent = c.s; $('caseW').textContent = c.won; $('caseW').hidden = !c.won; $('caseW').classList.remove('wait');
+    $('caseI').src = im.src; $('caseI').alt = im.alt; $('caseI').style.objectPosition = im.closest('.t') ? '0 0' : '';
+    $('caseL').innerHTML = c.l.map(([n, u]) => `<a href="${u}">${n}</a>`).join('');
+    $('caseA').innerHTML = c.a.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('');
+    $('caseB').innerHTML = c.b.map(([h, p]) => `<li><div><b>${h}</b><span>${p}</span></div></li>`).join('');
+    $('caseN').textContent = 'Next: ' + CASES[order[(order.indexOf(k) + 1) % order.length]].t; cd.scrollTop = 0;
+  }
+  const name = (e, n) => { e.style.viewTransitionName = n; };
+  async function openCase(k, push = true) {
+    if (open || !CASES[k]) return; const im = thumb(k); name(im, 'shot');
+    if (push) history.pushState({ k }, '', '#project-' + k);
+    await morph(() => { name(im, ''); fill(k); name($('caseI'), 'shot'); cd.showModal(); });
+  }
+  async function closeCase(back = true) {
+    if (!open) return; const im = thumb(open); open = null;
+    if (back) history.pushState(null, '', location.pathname + location.search);
+    im.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await morph(() => { cd.close(); name($('caseI'), ''); name(im, 'shot'); }); name(im, '');
+  }
+  document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
+  $('caseX').addEventListener('click', () => closeCase());
+  $('caseN').addEventListener('click', () => { const k = order[(order.indexOf(open) + 1) % order.length]; history.replaceState({ k }, '', '#project-' + k); morph(() => fill(k)); });
+  cd.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });
+  addEventListener('popstate', () => { const k = location.hash.replace('#project-', ''); if (CASES[k]) { if (open) fill(k); else openCase(k, false); } else if (open) closeCase(false); });
+  { const k = location.hash.replace('#project-', ''); if (CASES[k]) setTimeout(() => openCase(k, false), 400); }
+
+  // Photo and cards lean towards the pointer
+  if (!reduce && matchMedia('(hover: hover)').matches) document.querySelectorAll('.pic, .card').forEach(el => {
+    const m = el.classList.contains('pic') ? 9 : 5;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.classList.add('live');
+      [['--ry', x * m * 2 + 'deg'], ['--rx', -y * m * 2 + 'deg'], ['--ry-n', x * 16], ['--rx-n', -y * 16]].forEach(([k, v]) => el.style.setProperty(k, v));
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('live'); ['--rx', '--ry', '--rx-n', '--ry-n'].forEach(k => el.style.removeProperty(k)); });
+  });
+
+  // Play the 3D replay without leaving the page
+  const dlg = $('dlg');
+  $('open3d').addEventListener('click', e => {
+    if (innerWidth < 900 || !dlg.showModal || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe'); f.src = e.currentTarget.href; f.title = 'Silk Board Fixer 3D replay'; dlg.prepend(f); dlg.showModal();
+  });
+  dlg.querySelector('button').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { const f = dlg.querySelector('iframe'); if (f) f.remove(); });
+
+  $('copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('phanindra.maddipatla@gmail.com'); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select the address to copy'; }
+    setTimeout(() => b.textContent = 'Copy email', 2200);
   });
 })();
 </script>
