@@ -955,17 +955,21 @@
     ];
 
     const stages = [document.querySelector('.top'), ...document.querySelectorAll('.scene')];
-    let W, H, D, spots = [], raf = 0, mx = 0, my = 0, gx = 0, gy = 0, dp = 1, still = 0, q = 1, last = 0, slow = 0;
+    let W, H, D, spots = [], legs = [], raf = 0, mx = 0, my = 0, gx = 0, gy = 0, dp = 1, still = 0, q = 1, last = 0, slow = 0;
     function measure() {
       W = document.documentElement.clientWidth; H = innerHeight; D = H * 1.5; const d = dp = max(.8, min(devicePixelRatio || 1, 1.75) * q);
       cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; gl.viewport(0, 0, cv.width, cv.height);
       spots = stages.map((e, k) => { const r = e.getBoundingClientRect(); return { x: k ? r.left + r.width / 2 - W / 2 : 0, y: r.top + scrollY + r.height / 2, w: k ? r.width : W, h: k ? r.height : H }; });
+      // legs[k]: the stretch of scroll in which scene k-1 turns into scene k. It never covers the
+      // place a nav link stops at, so every section shows its finished scene on any screen height.
+      const end = document.documentElement.scrollHeight - H, rest = stages.map((e, k) => k ? min(end, e.closest('section').getBoundingClientRect().top + scrollY - 84) : 0);
+      legs = spots.map((s, k) => { if (!k) return [0, 1]; const to = min(s.y - H * .54, rest[k] - 10); return [min(max(s.y - H * 1.28, rest[k - 1] + 30), to - 80), to]; });
     }
     function draw(ms) {
       const t = reduce ? 4 : ms / 1000, sy = scrollY, yOf = k => H / 2 - (spots[k].y - sy);
-      let k = 0; while (k < 5 && spots[k + 1].y - sy < H * 1.28) k++;
+      let k = 0; while (k < 5 && sy > legs[k + 1][0]) k++;
       // p: how far the pages have flown from scene k-1 into scene k
-      const p = k ? min(1, max(0, (H * 1.28 - (spots[k].y - sy)) / (H * .74))) : 1, a = max(0, k - 1), B = spots[k], A = spots[a];
+      const p = k ? min(1, max(0, (sy - legs[k][0]) / (legs[k][1] - legs[k][0]))) : 1, a = max(0, k - 1), B = spots[k], A = spots[a];
       const byRaw = yOf(k), shown = byRaw < H / 2 + B.h && byRaw > -H / 2 - B.h;
       const hero = k === 0 && sy < B.y + H * .55, moving = k > 0 && p < 1;
       gx += (mx - gx) * .06; gy += (my - gy) * .06;
